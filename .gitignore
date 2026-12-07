@@ -1,0 +1,7 @@
+# Nunca enviar a planilha do gabinete (contém nomes e documentos de munícipes)
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.docx
+~$*
