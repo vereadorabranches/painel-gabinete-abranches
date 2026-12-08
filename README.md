@@ -69,6 +69,8 @@ Painel (GitHub Pages) ──login Google──► Backend Apps Script ──lê�
 
 ## Celular e tablet (Android e iOS)
 - Abre no navegador do celular (Chrome, Safari, Samsung Internet). O layout de computador não muda.
+- O celular é reconhecido pela largura da página **ou** pela tela de toque pequena, então funciona também com "Site para computador" ligado e em visualizadores de arquivo.
+- **Conferir a versão:** no menu ☰, abaixo dos filtros, aparece "Versão do painel: …". Se aparecer uma versão antiga, abra o link com `?v=2` no fim (ex.: `.../painel-gabinete-abranches/?v=2`) ou limpe o cache do navegador.
 - **Barra superior:** ☰ abre o menu lateral (páginas, planilha, login e filtros); **Filtros** vai direto para ano e área. Tocar em "Ano" ou "Áreas" no título também abre os filtros.
 - **Barra inferior:** Visão Geral, Ano x Ano, Proposituras e Indicações.
 - Tabelas de projetos, requerimentos, LAI e indicações viram **cartões**, com o nome de cada campo; a tabela "Mês a mês" rola de lado.
