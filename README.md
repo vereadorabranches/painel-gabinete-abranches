@@ -67,6 +67,14 @@ Painel (GitHub Pages) ──login Google──► Backend Apps Script ──lê�
 - Na tabela de projetos, coluna **Situação / norma gerada**, clique em **✎ editar** e digite a norma (ex.: "Lei nº 11.400, de 10 de dezembro de 2026"). Enter salva; em branco volta à norma da planilha.
 - Mesmas regras dos adiamentos: na versão com login só a **Administradora** edita (o servidor recusa os outros perfis); o valor fica em `normas-painel.json`, na pasta privada do servidor, vale para todos e **não altera a planilha oficial**. No arquivo local, fica só naquele navegador.
 
+## Celular e tablet (Android e iOS)
+- Abre no navegador do celular (Chrome, Safari, Samsung Internet). O layout de computador não muda.
+- **Barra superior:** ☰ abre o menu lateral (páginas, planilha, login e filtros); **Filtros** vai direto para ano e área. Tocar em "Ano" ou "Áreas" no título também abre os filtros.
+- **Barra inferior:** Visão Geral, Ano x Ano, Proposituras e Indicações.
+- Tabelas de projetos, requerimentos, LAI e indicações viram **cartões**, com o nome de cada campo; a tabela "Mês a mês" rola de lado.
+- Campos de busca com letra de 16 px (o iPhone não dá zoom ao tocar), botões com área de toque maior, respeito ao entalhe e à barra de gestos (iPhone e Android).
+- **Atalho na tela inicial:** no iPhone, Safari › Compartilhar › "Adicionar à Tela de Início"; no Android, Chrome › ⋮ › "Adicionar à tela inicial". Abre como aplicativo, na cor do gabinete.
+
 ## Totais por período (Visão Geral)
 - Quadro "Produção do gabinete", logo abaixo dos indicadores: **Projetos de Lei** (PL + PLC, com os aprovados), **todos os projetos** por tipo (PL, PLC, PDL, PR, PELO), **requerimentos** (todas as áreas), **indicações**, **ofícios enviados** e **pedidos LAI**.
 - Botões de período: **2025 + 2026** (somados, com o número de cada ano), **2025** ou **2026**. Clique num quadro para abrir a lista correspondente.
