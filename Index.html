@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+(function(){ var d=document.documentElement;
+  function modo(){ var toque=(window.matchMedia&&matchMedia("(pointer:coarse)").matches)||("ontouchstart" in window);
+    var tela=screen.width||9999, w=window.innerWidth||d.clientWidth;
+    d.classList.toggle("m1100", w<=1100 || (toque && tela<=1100));
+    d.classList.toggle("m900",  w<=900  || (toque && tela<=900)); }
+  modo(); window.addEventListener("resize", modo); window.addEventListener("orientationchange", modo); })();
+</script>
 <meta name="theme-color" content="#0E2A47">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Gabinete Abranches">
@@ -222,79 +230,86 @@
     .s2,.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}}
   /* ================= CELULAR E TABLET (Android / iOS) — o layout de computador não muda ================= */
   .mbar,.mnav,.mback{display:none}
-  @media (max-width:1100px){
-    .mbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:40;align-items:center;gap:10px;
+  /* celular/tablet (m1100) */
+    html.m1100 .mbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:40;align-items:center;gap:10px;
           padding:calc(8px + env(safe-area-inset-top)) 12px 8px calc(12px + env(safe-area-inset-left));
           background:linear-gradient(100deg,var(--navy),var(--navy2));color:#fff;box-shadow:0 2px 10px rgba(14,42,71,.25)}
-    .mbar button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent;display:grid;place-items:center;min-width:44px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);font-size:20px;font-weight:700}
-    .mbar .mfil{font-size:12.5px;padding:0 12px;background:var(--orange)}
-    .mbar .mbrand{flex:1;min-width:0;line-height:1.05}
-    .mbar .mbrand small{display:block;font-size:9px;letter-spacing:.25em;color:var(--sky-l);font-weight:700}
-    .mbar .mbrand b{font-family:"Archivo Black",Inter,sans-serif;font-size:17px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-    .app{display:block}
-    aside{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(330px,88vw);height:100vh;height:100dvh;
+    html.m1100 .mbar button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent;display:grid;place-items:center;min-width:44px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);font-size:20px;font-weight:700}
+    html.m1100 .mbar .mfil{font-size:12.5px;padding:0 12px;background:var(--orange)}
+    html.m1100 .mbar .mbrand{flex:1;min-width:0;line-height:1.05}
+    html.m1100 .mbar .mbrand small{display:block;font-size:9px;letter-spacing:.25em;color:var(--sky-l);font-weight:700}
+    html.m1100 .mbar .mbrand b{font-family:"Archivo Black",Inter,sans-serif;font-size:17px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+    html.m1100 .app{display:block}
+    html.m1100 aside{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(330px,88vw);height:100vh;height:100dvh;
           transform:translateX(-105%);transition:transform .25s ease;padding-top:calc(18px + env(safe-area-inset-top));
           padding-bottom:env(safe-area-inset-bottom);box-shadow:8px 0 30px rgba(14,42,71,.35);overscroll-behavior:contain}
-    body.drw aside{transform:none}
-    .mback{display:block;position:fixed;inset:0;z-index:55;background:rgba(14,42,71,.45);opacity:0;pointer-events:none;transition:opacity .25s}
-    body.drw .mback{opacity:1;pointer-events:auto}
-    body.drw{overflow:hidden}
-    .mnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;
+    html.m1100 body.drw aside{transform:none}
+    html.m1100 .mback{display:block;position:fixed;inset:0;z-index:55;background:rgba(14,42,71,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+    html.m1100 body.drw .mback{opacity:1;pointer-events:auto}
+    html.m1100 body.drw{overflow:hidden}
+    html.m1100 .mnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;
           border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(14,42,71,.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
-    .mnav button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;
+    html.m1100 .mnav button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;
           padding:6px 2px;border-radius:12px;font-size:10.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.1;min-height:44px;justify-content:center}
-    .mnav button i{font-style:normal;font-size:19px;line-height:1}
-    .mnav button.on{color:var(--orange);background:#FFF1E9}
-    main{padding:calc(68px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
-    .grid{grid-template-columns:repeat(12,minmax(0,1fr))}
-    .grid>.card{grid-column:span 12!important;min-width:0}
-    .grid>.card.kpi{grid-column:span 6!important}
-    #p3[data-g="of"] .card.oft .ch, #p3[data-g="of"] .card.ofg .ch{height:380px!important}
-    #toast{left:12px;right:12px;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom))}
-    .top{flex-wrap:wrap;gap:8px}
-    .top h1{flex:1 1 100%;font-size:22px}
-  }
-  @media (max-width:900px){
-    main{padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
-    .grid{gap:10px}
-    .card{padding:12px;border-radius:12px}
-    .card h3{font-size:14.5px}
-    .kpi{gap:9px;padding:10px}
-    .kpi .ic{width:38px;height:38px;font-size:17px;border-radius:10px}
-    .kpi .v{font-size:21px}
-    .kpi .l,.kpi .d{font-size:10.5px}
-    .ch{height:260px} .ch.tall{height:340px} .ch.short{height:220px}
-    .top h1{font-size:20px}
-    .pill{padding:6px 10px;font-size:11px;cursor:pointer}
-    .print{padding:9px 12px;font-size:12px}
-    .tabs{gap:6px} .tabs button{padding:9px 12px;font-size:12.5px}
-    .rsg{gap:8px} .rs{padding:11px} .rs .rv{font-size:24px}
-    /* campos: 16px evita o zoom automático do iPhone ao tocar */
-    main input[type=search],main input[type=text],main input[type=number],main select{font-size:16px!important;min-width:0!important;max-width:none!important;flex:1 1 100%;min-height:42px}
-    main label input[type=checkbox]{width:20px;height:20px}
-    .card>div[style*="space-between"]{flex-wrap:wrap!important}
-    .card>div[style*="space-between"]>div{flex:1 1 100%;min-width:0;width:100%;flex-wrap:wrap!important}
-    main select{width:100%}
-    /* tabelas largas (mês a mês): rolam de lado dentro do quadro */
+    html.m1100 .mnav button i{font-style:normal;font-size:19px;line-height:1}
+    html.m1100 .mnav button.on{color:var(--orange);background:#FFF1E9}
+    html.m1100 main{padding:calc(68px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+    html.m1100 .grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+    html.m1100 .grid>.card{grid-column:span 12!important;min-width:0}
+    html.m1100 .grid>.card.kpi{grid-column:span 6!important}
+    html.m1100 #p3[data-g="of"] .card.oft .ch,html.m1100 #p3[data-g="of"] .card.ofg .ch{height:380px!important}
+    html.m1100 #toast{left:12px;right:12px;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom))}
+    html.m1100 .top{flex-wrap:wrap;gap:8px}
+    html.m1100 .top h1{flex:1 1 100%;font-size:22px}
+
+  /* celular/tablet (m900) */
+    html.m900 main{padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
+    html.m900 .grid{gap:10px}
+    html.m900 .card{padding:12px;border-radius:12px}
+    html.m900 .card h3{font-size:14.5px}
+    html.m900 .kpi{gap:9px;padding:10px}
+    html.m900 .kpi .ic{width:38px;height:38px;font-size:17px;border-radius:10px}
+    html.m900 .kpi .v{font-size:21px}
+    html.m900 .kpi .l,html.m900 .kpi .d{font-size:10.5px}
+    html.m900 .ch{height:260px}
+    html.m900 .ch.tall{height:340px}
+    html.m900 .ch.short{height:220px}
+    html.m900 .top h1{font-size:20px}
+    html.m900 .pill{padding:6px 10px;font-size:11px;cursor:pointer}
+    html.m900 .print{padding:9px 12px;font-size:12px}
+    html.m900 .tabs{gap:6px}
+    html.m900 .tabs button{padding:9px 12px;font-size:12.5px}
+    html.m900 .rsg{gap:8px}
+    html.m900 .rs{padding:11px}
+    html.m900 .rs .rv{font-size:24px}
+    html.m900 /* campos: 16px evita o zoom automático do iPhone ao tocar */
+    main input[type=search],html.m900 main input[type=text],html.m900 main input[type=number],html.m900 main select{font-size:16px!important;min-width:0!important;max-width:none!important;flex:1 1 100%;min-height:42px}
+    html.m900 main label input[type=checkbox]{width:20px;height:20px}
+    html.m900 .card>div[style*="space-between"]{flex-wrap:wrap!important}
+    html.m900 .card>div[style*="space-between"]>div{flex:1 1 100%;min-width:0;width:100%;flex-wrap:wrap!important}
+    html.m900 main select{width:100%}
+    html.m900 /* tabelas largas (mês a mês): rolam de lado dentro do quadro */
     #tMes{font-size:11.5px;white-space:nowrap}
-    /* tabelas de projetos, requerimentos, LAI e indicações viram cartões */
-    table.ap,table.ap tbody{display:block;width:100%}
-    table.ap thead{display:none}
-    table.ap tr{display:block;border:1px solid #E6EDF5;border-radius:12px;padding:10px 12px;margin:0 0 10px;background:#fff}
-    table.ap td{display:block;border:0;padding:3px 0;text-align:left;width:auto!important;white-space:normal!important}
-    table.ap td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:6px}
-    table.ap td:first-child{font-size:15px}
-    table.ap td[colspan]{background:var(--navy)!important;color:#fff!important;border-radius:10px;padding:9px 12px!important;font-size:13px!important}
-    table.ap tr:has(td[colspan]){border:0;padding:0;background:none}
-    table.ap td.n{white-space:normal}
-    table.ap .clamp{-webkit-line-clamp:5}
-    .adf{justify-content:flex-start} .adf input{width:90px;min-height:40px;font-size:16px} .adf button{padding:10px 14px;font-size:14px}
-    .adx{padding:6px 8px;font-size:13px}
-    table.ap a.lkn{display:inline-block;padding:2px 0}
-    .bars .row{grid-template-columns:1fr 56px 56px;font-size:11.5px}
-    dialog#dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
-    #frm .grid{grid-template-columns:1fr;max-height:calc(100dvh - 140px)}
-  }
+    html.m900 /* tabelas de projetos,html.m900 requerimentos,html.m900 LAI e indicações viram cartões */
+    table.ap,html.m900 table.ap tbody{display:block;width:100%}
+    html.m900 table.ap thead{display:none}
+    html.m900 table.ap tr{display:block;border:1px solid #E6EDF5;border-radius:12px;padding:10px 12px;margin:0 0 10px;background:#fff}
+    html.m900 table.ap td{display:block;border:0;padding:3px 0;text-align:left;width:auto!important;white-space:normal!important}
+    html.m900 table.ap td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+    html.m900 table.ap td:first-child{font-size:15px}
+    html.m900 table.ap td[colspan]{background:var(--navy)!important;color:#fff!important;border-radius:10px;padding:9px 12px!important;font-size:13px!important}
+    html.m900 table.ap tr:has(td[colspan]){border:0;padding:0;background:none}
+    html.m900 table.ap td.n{white-space:normal}
+    html.m900 table.ap .clamp{-webkit-line-clamp:5}
+    html.m900 .adf{justify-content:flex-start}
+    html.m900 .adf input{width:90px;min-height:40px;font-size:16px}
+    html.m900 .adf button{padding:10px 14px;font-size:14px}
+    html.m900 .adx{padding:6px 8px;font-size:13px}
+    html.m900 table.ap a.lkn{display:inline-block;padding:2px 0}
+    html.m900 .bars .row{grid-template-columns:1fr 56px 56px;font-size:11.5px}
+    html.m900 dialog#dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+    html.m900 #frm .grid{grid-template-columns:1fr;max-height:calc(100dvh - 140px)}
+
   @media print{.mbar,.mnav,.mback{display:none!important}}
   @media print{aside,.print,.tools .btn,.more{display:none!important} .app{grid-template-columns:1fr} .page{display:block!important;break-after:page}
     .page.list{display:none!important} dialog{display:none!important} body.printlist .page{display:none!important} body.printlist .page.on{display:block!important}
@@ -479,6 +494,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     <label class="t">Área <span class="hint" style="color:#CFE3F3">(vale para requerimentos)</span></label>
     <div class="areas" id="areas"></div>
     <button class="reset" id="reset">limpar filtros</button>
+    <div class="hint" style="color:#BFD3E6;margin-top:12px">Versão do painel: 08/12/2026 · celular 2</div>
   </div>
   <div class="stripe"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </aside>
@@ -705,13 +721,14 @@ document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
 /* ---------- render ---------- */
 /* ---------- celular: menu lateral, navegação inferior e tabelas em cartões ---------- */
 (function(){
+  const d1100 = () => document.documentElement.classList.contains("m1100");
   const B = document.body, abrir = (alvo) => { B.classList.add("drw"); if (alvo) setTimeout(() => { const el = document.querySelector(alvo); if (el) el.scrollIntoView({ block: "start" }); }, 260); };
   const fechar = () => B.classList.remove("drw");
   document.querySelector(".mmenu").onclick = () => abrir();
   document.querySelector(".mfil").onclick = () => abrir(".flt");
   document.querySelector(".mback").onclick = fechar;
   document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
-  ["pillY", "pillA"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", () => { if (innerWidth <= 1100) abrir(".flt"); }); });
+  ["pillY", "pillA"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", () => { if (d1100()) abrir(".flt"); }); });
   const sinc = () => { const on = document.querySelector("#nav button.on[data-p]"); document.querySelectorAll(".mnav button").forEach(b => b.classList.toggle("on", !!on && b.dataset.p === on.dataset.p)); };
   document.querySelectorAll(".mnav button").forEach(b => b.onclick = () => { const n = document.querySelector(`#nav button[data-p="${b.dataset.p}"]`); if (n) n.click(); sinc(); window.scrollTo(0, 0); });
   document.querySelectorAll("#nav button[data-p]").forEach(b => b.addEventListener("click", () => { fechar(); sinc(); }));
@@ -723,7 +740,7 @@ document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
   /* na versão com login, abre o menu para a pessoa entrar */
   const g = document.getElementById("gbtn");
   if (g) new MutationObserver(() => {
-    if (!g.hidden && innerWidth <= 1100 && !B.dataset.abriuLogin) { B.dataset.abriuLogin = 1; abrir("#gbtn"); }
+    if (!g.hidden && d1100() && !B.dataset.abriuLogin) { B.dataset.abriuLogin = 1; abrir("#gbtn"); }
     else if (g.hidden && B.dataset.abriuLogin === "1") { B.dataset.abriuLogin = 2; fechar(); }      // entrou: fecha o menu
   }).observe(g, { attributes: true, attributeFilter: ["hidden"] });
   /* gráficos de barras deitadas: mais altura no celular para os nomes não se sobreporem */
@@ -733,11 +750,11 @@ document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
       const box = c.canvas && c.canvas.parentNode; if (!box || !box.classList.contains("ch")) return;
       if (box.dataset.hOrig === undefined) box.dataset.hOrig = box.style.height || "";
       const deitado = c.options && c.options.indexAxis === "y", n = (c.data.labels || []).length;
-      const alvo = innerWidth <= 900 && deitado && n > 6 ? Math.max(300, n * 34 + 70) + "px" : box.dataset.hOrig;
+      const alvo = document.documentElement.classList.contains("m900") && deitado && n > 6 ? Math.max(300, n * 34 + 70) + "px" : box.dataset.hOrig;
       if (box.style.height !== alvo) { box.style.height = alvo; c.resize(); }
     });
   };
-  window.addEventListener("resize", () => { if (innerWidth > 1100) fechar(); ajustaGraficos(); });
+  window.addEventListener("resize", () => { if (!d1100()) fechar(); ajustaGraficos(); });
 })();
 
 /* ---------- Visão Geral: totais por período (2025, 2026 ou somados) ---------- */
