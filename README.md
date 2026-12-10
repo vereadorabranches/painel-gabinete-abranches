@@ -7,6 +7,7 @@ Esta versão publicada **não traz dados dentro do arquivo**. Os dados só apare
 - **📊 Conectar planilha Excel:** lê um `.xlsx` do próprio computador.
 
 ## Arquivos
+- `backend/CadastroAutomatico.gs`: cadastro automático pelo nº do processo ou ID (arquivo independente no Apps Script).
 
 | Arquivo | Para que serve |
 |---|---|
@@ -82,14 +83,15 @@ Painel (GitHub Pages) ──login Google──► Backend Apps Script ──lê�
 - Botões de período: **2025 + 2026** (somados, com o número de cada ano), **2025** ou **2026**. Clique num quadro para abrir a lista correspondente.
 - Inclui os registros novos trazidos pela sincronização com a Câmara.
 
-## Lista de requerimentos (página Comparação Ano x Ano)
-- Abaixo dos gráficos, **ano selecionado e ano anterior** (separados por ano): número do requerimento (link azul para a íntegra digital, em nova aba), processo, data de protocolo, **ementa**, área/subárea e situação.
+## Lista de requerimentos (página Requerimentos)
+- Menu lateral, nesta ordem: Visão Geral · Comparação Ano x Ano · Requerimentos · Indicações · Proposituras, LAI e Ofícios (no celular, a barra inferior segue a mesma ordem).
+- **Ano selecionado e ano anterior** (separados por ano): número do requerimento (link azul para a íntegra digital, em nova aba), processo, data de protocolo, **ementa**, área/subárea e situação.
 - Busca (inclui a ementa), filtro de situação, "só o ano selecionado" e "mostrar mais" (100 por ano de cada vez). Segue o ano e o filtro de Área do menu.
 - **LGPD:** nas ementas de Saúde, Educação e Assistência Social os nomes de munícipes viram iniciais (ex.: "M. J. S. G."), e números de CRA, CNS, CPF, RG e NIS aparecem como "[omitido]" em todas as áreas.
 - **Cores:** amarelo de 1 a 2, laranja de 3 a 4 e vermelho a partir de 5.
 - **Atualização:** o valor entra no painel na próxima sincronização da planilha (Drive, servidor ou Excel conectado).
 
-## Atualização semanal pela Câmara Municipal e links da íntegra
+## (Desligado no momento) Atualização semanal pela Câmara Municipal · links da íntegra continuam ativos
 Feita pelo arquivo `backend/Camara.gs`, sem nenhuma aba nova no painel.
 
 - **Fontes:** APIs oficiais `/api/publico/proposicao/` e `/api/publico/parlamentar/`.
@@ -114,6 +116,149 @@ Feita pelo arquivo `backend/Camara.gs`, sem nenhuma aba nova no painel.
   - Backup da base anterior no Drive privado.
   - Registro de cada sincronização, dos erros, das mudanças, dos eventos de adiamento e dos links na planilha privada "Registro da sincronização com a Câmara".
 - **Quando roda:** toda **segunda-feira, na faixa das 7h** (America/Sao_Paulo), depois da homologação. A administradora também pode rodar quando quiser pelo botão **⟳ Sincronizar Câmara Municipal**, na seção PLANILHA. O servidor recusa esse botão para a Equipe.
+
+## Cadastro automático de documentos (CadastroAutomatico.gs)
+
+Digite só o **nº do processo** (ex.: `22700/2026`) ou o **ID oficial** (ex.: `462612`) e o documento inteiro é cadastrado na planilha oficial.
+
+**Onde cadastrar:**
+- **Na planilha:** linha 3 de qualquer aba de cadastro (Indicações, 2025, 2026… e Projetos de Lei).
+  - `B3`: processo ou ID. Vários de uma vez, separados por vírgula.
+  - `C3`: caixa **Cadastrar documento**.
+  - `D3`: mensagem de confirmação ou erro. A nota da célula traz o detalhe de cada item.
+  - Os cabeçalhos continuam na linha 4.
+- **No painel (versão com login, só a administradora):** PLANILHA › **➕ Cadastrar documento**.
+
+**O que acontece:**
+1. A API oficial da Câmara é consultada: por ID (`?proposicaoID=`) ou por processo (`?processo=&ano=`). Se a API não responder pelo processo, a página pública `consulta-producao.aspx` é usada só para descobrir o ID, e os dados vêm da API.
+2. Confere a autoria ou coautoria de **Carlos Abranches**; documentos de outros vereadores são recusados.
+3. Identifica o tipo e grava na aba certa:
+   - Indicação → **Indicações**, no topo, com o próximo Nº, em ordem decrescente;
+   - Requerimento → aba do ano (2026, 2027…), no fim, com o próximo Nº;
+   - PL, PLC, PDL, PR, PELO, emendas, subemendas, substitutivos e moções → **Projetos de Lei**, com o tipo próprio de cada um (emenda não conta como projeto de lei).
+4. Preenche processo, protocolo, ano, data, **ementa integral** (sem resumo ou alteração, com quebra de texto e altura da linha ajustada), situação, atividade e setor atuais e ID.
+   - Tema, área e subárea só com **categorias que já existem** na aba Listas ou na própria coluna; se não houver correspondência, a célula fica em branco para classificar à mão.
+   - O bairro é sugerido quando aparece na ementa.
+5. A linha nova recebe a formatação, as listas, as fórmulas e as cores da tabela, e o total, os filtros e os gráficos são atualizados (mesma rotina da numeração automática).
+6. **ID já cadastrado:** nenhuma linha nova. Só os dados oficiais são atualizados. Adiamentos, normas, observações, respostas, classificações e a situação "VOTAÇÃO EM PLENÁRIO" ficam como estão.
+7. **Falha na consulta:** nada é gravado e a mensagem explica o motivo. O que falhou volta para o campo, para tentar de novo.
+8. O painel mostra o documento na próxima leitura (até 60 s): listas, totais, gráficos, links da íntegra (pelo ID) e pautas.
+
+**Se o Google não conseguir acessar a Câmara**, use o atalho **📌 Cadastrar pelo navegador**, no painel, em PLANILHA › Cadastrar documento:
+1. Arraste o atalho para a barra de favoritos.
+2. Abra `camarasempapel.camarasjc.sp.gov.br` e clique no atalho.
+3. Digite os processos ou IDs.
+
+O atalho lê os dados oficiais pelo seu navegador, no próprio site da Câmara, e os entrega ao painel pelo endereço, sem passar por outro servidor. A administradora confirma, e o servidor confere a autoria e grava. O teste `testarConexaoCamara` mostra se o caminho pelo Google funciona: o navegador conseguir não garante que o Google consiga.
+
+**Instalação:** no Apps Script, crie o arquivo **CadastroAutomatico** e cole `CadastroAutomatico.gs`. Substitua **Codigo.gs** e **Camara.gs**. Rode **`instalarCadastroAutomatico`**: ele cria o campo na linha 3 das abas (só onde a linha 3 estiver vazia) e mostra o teste de conexão. Faça uma nova versão em **Implantar**. A importação periódica da Câmara continua desligada.
+
+## Pauta semanal de votação
+
+A pauta é lida **só da coluna "Situação"** que já existe: nas abas anuais de requerimentos (2025, 2026 e as próximas) e na aba Projetos de Lei. A planilha não ganha abas, colunas nem campos.
+
+- **Como marcar:** escreva na Situação `VOTAÇÃO EM PLENÁRIO 15/12/2026`. Maiúsculas, acentos, espaços extras e quebra de linha não importam.
+  - Sem data, ou com data inválida (ex.: 31/02), o documento aparece em **"Data da sessão não informada"**. Nenhuma data é inventada.
+  - A data da sessão nunca se confunde com a data de protocolo ou de apresentação.
+- **Visão Geral › Pauta semanal de votação:**
+  - dois quadros, Requerimentos e Projetos, com o dia da semana, a data e a quantidade da semana atual (segunda a domingo, horário de Brasília);
+  - botões para a semana anterior e a próxima;
+  - com o clique, abre a lista já filtrada pela sessão;
+  - semana sem documentos mostra "Nenhuma proposição pautada".
+- **Requerimentos › Situação: "Para votação"** (logo após "Em tramitação"):
+  - título "Requerimentos para votação em plenário";
+  - filtros: data da votação (semana atual, próxima, anterior, todas, data específica, sem data), ano e pesquisa, mais o filtro de Área do menu;
+  - agrupado por sessão, em ordem cronológica;
+  - colunas REQ, Ementa, Área, Situação e Processo, com link da íntegra.
+- **Proposituras › "Para votação"** (ordem: Só aprovados, Todas, Em tramitação, Para votação, Rejeitados, Retirados/arquivados):
+  - "Projetos para votação em plenário", agrupados por sessão;
+  - quantidade por tipo (PL, PLC, PDL, PR, PELO, emendas e outros, sem misturar);
+  - links da íntegra e coluna Adiamentos mantidos.
+- **Etiqueta dourada:** "VOTAÇÃO EM PLENÁRIO — 15/12/2026".
+- **Gráficos e totais:** os pautados continuam em "Em andamento" (requerimentos) ou "Em tramitação" (projetos), sem contagem dupla.
+- **Depois da sessão:** troque a Situação (Aprovado, Rejeitado, Adiado, Retirado…). O documento sai da pauta ativa na próxima leitura (até 60 s). Uma nova data leva o documento para a nova sessão. Os adiamentos nunca são somados automaticamente.
+- **Histórico (versão com login):** a cada leitura, o servidor registra entradas, mudanças de data e saídas da pauta (ID, tipo, número, sessão, situação anterior e posterior, resultado e data). Ficam nos arquivos privados `pauta-historico.json` e `pauta-estado.json` da pasta privada do backend. Ao escolher uma sessão ou semana, o painel mostra também os documentos que estiveram nela e já saíram da pauta, separados dos que ainda aguardam votação.
+
+## Cadastro manual e numeração automática (em uso)
+
+O cadastro dos documentos legislativos é **manual, toda sexta-feira**, na planilha Google oficial. A importação pela API da Câmara está **desligada** (`CAMARA_ATIVA: false` em `Codigo.gs`): nada é consultado nem gravado pela API, e nenhuma homologação é exigida.
+
+**Numeração automática (coluna Nº)**, por gatilhos instaláveis do Apps Script:
+- `onEdit`: quando uma linha de cadastro recebe dados e o Nº está vazio, o Nº é preenchido com o próximo número da aba. Funciona digitando ou colando várias linhas de uma vez (cada uma recebe um número único).
+- **Indicações**, com os novos no topo: a linha de cima recebe o maior número (1638, 1639, 1640…).
+- **Demais abas com coluna Nº** (2025, 2026, Projetos de Lei, LAI, Ofícios): cada uma tem a sua própria sequência.
+- **Regras:**
+  - números existentes nunca mudam;
+  - linhas vazias e títulos não recebem número;
+  - a sequência não reinicia na virada do ano;
+  - um número excluído não é reaproveitado (o contador fica guardado no Apps Script);
+  - uma trava impede números repetidos quando duas pessoas gravam ao mesmo tempo.
+- `onChange`: ao inserir ou excluir linhas, a tabela é ajustada:
+  - a linha nova recebe a formatação e as listas suspensas da tabela, e as fórmulas por linha;
+  - as cores alternadas são realinhadas e o filtro é estendido;
+  - a formatação condicional volta a cobrir a tabela inteira;
+  - a fórmula de total conta desde a linha 5, sem limite de fim;
+  - as fórmulas das abas Painel, Comparação Ano a Ano, Proposituras e LAI, Tabelas do Painel e Base Painel voltam a começar na linha 5. O Google desloca essas referências quando se insere uma linha no topo. Com isso, gráficos, indicadores e a comparação anual incluem o registro novo.
+
+**Instalação (uma vez, no editor do Apps Script, com a conta que é Editora da planilha):**
+1. Substitua **Codigo.gs**, **Camara.gs** e **appsscript.json** pelos deste pacote. Em `Codigo.gs`, preencha `CLIENT_ID`. `FILE_ID` já aponta para a planilha Google oficial.
+2. Escolha `instalarNumeracaoAutomatica` e clique em **Executar**. Autorize na 1ª vez (inclui "gerenciar gatilhos"). O resultado mostra, por aba, o último número, o próximo, a ordem e os registros que estejam sem Nº. Isso também desliga qualquer rotina antiga da API da Câmara.
+3. Opcional: `numerarRegistrosSemNumero` dá número aos registros antigos que estejam sem Nº, sem mudar nenhum número existente.
+4. Faça uma nova versão em **Implantar › Gerenciar implantações**.
+5. `desinstalarNumeracaoAutomatica` remove os gatilhos, se precisar.
+
+**Painel:** qualquer documento cadastrado ou alterado aparece na próxima conferência (a cada 60 s). Para a administradora, **↻ Atualizar agora** força a nova leitura. A Equipe só consulta.
+
+**Acesso (LGPD):** a planilha deve ficar **Restrita**. A administradora é a única **Editora**, e a Equipe, se usar o modo Google Drive direto, fica como **Leitora**. Com o Apps Script (`backendUrl` no `config.js`), a Equipe não precisa de acesso à planilha.
+
+## (Desligado no momento) Integração da planilha oficial com a API da Câmara (gravação automática)
+
+A API passa a **gravar na planilha oficial** as abas **2025**, **2026**, **Projetos de Lei** e **Indicações**. O painel mostra os novos registros na próxima leitura (até 60 s).
+
+**Por que Google Planilhas:** o Apps Script não consegue alterar um arquivo .xlsx. A fonte passa a ser a planilha Google do gabinete (`ID_DA_PLANILHA_GOOGLE`), e o .xlsx original ((ID_DO_XLSX)) fica intocado, como backup. A troca só acontece depois da validação.
+
+**O que é gravado** (chave única: coluna "ID no Sistema"; sem ID, usa a identificação, como "REQ 148 / 2025", e preenche o ID):
+
+| Aba | Atualizado pela Câmara | Preenchido só se vazio | Classificação inicial (só em registros novos) | Nunca alterado |
+|---|---|---|---|---|
+| Indicações | Indicação, Ementa, Situação, Atividade Atual, Setor Atual | Processo, Protocolo, Ano, Data, ID | Tema, Bairro | Observações (e Tema/Bairro já classificados) |
+| 2025 / 2026 (só linhas REQ) | Situação no Sistema, Atividade Atual, Setor Atual, Coautores | Processo, Protocolo, Sigla, Nº REQ, Data, Ementa, ID | Área, Subárea, Situação | Desdobramentos, respostas, ofícios, LAI, votação, observações… |
+| Projetos de Lei | Tramitação (sistema), Coautores | Identificação, Tipo, Sigla, Ano, Processo, Protocolo, Data, Ementa, Autor, ID | Tema ("A classificar"), Situação | Tema, Situação, Norma gerada, Observações, **Adiamentos (nº)** |
+
+- **Novas indicações** entram no **topo**, e a coluna Nº é renumerada em ordem decrescente: a do topo tem o maior número e a última é 1. As próximas recebem 1637, 1638…
+- **Requerimentos e projetos novos** entram no fim da tabela, com o próximo Nº. O filtro da aba é estendido.
+- **Nunca alterados:** linhas LAI dentro das abas 2025/2026, abas LAI, Ofícios, Painel, Tabelas do Painel e Base Painel.
+- Só entra proposição de **Carlos Abranches**, como autor ou coautor. Duplicidades são evitadas pelo ID.
+- **Trava de segurança:** se, de uma vez, mais de 5% das linhas de "Indicação" ou "Ementa" fossem mudar (sinal de formato diferente na API), a coluna não é gravada e o aviso vai para a aba **Erros** do registro.
+- Toda alteração fica na aba **Histórico de Atualizações** (antes → depois).
+- **Backup:** cópia da planilha antes da aprovação e a cada conferência semanal (as 4 últimas), na pasta privada.
+- **API fora do ar:** nada é gravado e a última base válida é mantida.
+
+**Rotinas** (gatilhos do Apps Script, que rodam no servidor do Google mesmo com o computador desligado):
+
+| Rotina | Quando | O que faz |
+|---|---|---|
+| `buscarNovasProposicoes` | a cada 30 min | Paginação completa do ano atual (e do anterior, em janeiro): inclui o que é novo |
+| `atualizacaoDiaria` | todo dia, 6h | Situações e tramitações de tudo (2025 em diante), com coautorias |
+| `atualizacaoSemanal` | domingo, 5h | Conferência completa: inclui os links da íntegra, os adiamentos e o backup |
+| Botão **⟳ Atualizar tudo** | quando a administradora quiser | Novas proposições na hora, mais a conferência completa |
+
+### Instalação passo a passo (Apps Script)
+1. **Feche o acesso por link (LGPD):** na planilha Google e no .xlsx, em Compartilhar › Acesso geral, troque "Qualquer pessoa com o link" por **"Restrito"**. Enquanto estiver aberta, a validação dá FALHA e a gravação não é ativada.
+2. **Dê acesso de edição a quem roda o Apps Script:** a planilha Google é de vereadorabranches@gmail.com. Crie o Apps Script nessa mesma conta (mais simples) ou compartilhe a planilha como **Editor** com a conta que vai criá-lo.
+3. Em script.google.com, abra (ou crie) o projeto e substitua **Codigo.gs** e **Camara.gs** pelos deste pacote. Em Configurações do projeto, marque "Mostrar arquivo appsscript.json" e cole o deste pacote. Em `Codigo.gs`, preencha `CLIENT_ID`.
+4. Rode, nesta ordem, escolhendo a função no menu do editor e clicando em **Executar** (na 1ª vez, autorize o acesso):
+   1. `configurar` (só se nunca rodou);
+   2. `converterPlanilhaParaGoogle`: usa a planilha Google do gabinete, sem criar outra, e valida abas, cabeçalhos, fórmulas com erro, filtros, permissões e se o Apps Script pode editar. O resultado sai na aba **Homologação** da planilha "Painel do Gabinete · Registro da sincronização com a Câmara";
+   3. `copiarPermissoesParaGoogle`: dá na planilha Google o mesmo acesso individual do .xlsx, sem enviar e-mail e sem o link público;
+   4. `prepararPlanilhaOficial`: corrige a contagem e a numeração das Indicações e cria a coluna manual "Adiamentos (nº)" em Projetos de Lei, se faltar;
+   5. `homologarApiCamara`: testa a API e os links da íntegra (testes 7 e 7a);
+   6. `aprovarHomologacao` e depois `aprovarPlanilhaGoogle`: a planilha Google vira a fonte;
+   7. `instalarAtualizacaoAutomatica`: cria as três rotinas;
+   8. `sincronizarAgora`: primeira sincronização completa. Leva alguns minutos e continua sozinha a cada minuto até terminar.
+5. **Implantar › Gerenciar implantações › Nova versão.**
+6. No GitHub, edite o `config.js` **só depois do item 4.6**: troque `driveFileId` pelo ID da planilha Google (o trecho entre `/d/` e `/edit` no endereço dela) e acrescente `backendUrl` com o endereço `/exec`.
+7. **Conferência:** na planilha Google, veja as linhas novas e a aba **Histórico de Atualizações** do registro. No painel, o status mostra "Atualização automática: ativa · planilha atualizada em …".
 
 ### O que atualiza sozinho e o botão "Atualizar"
 | Dados | Como atualiza |

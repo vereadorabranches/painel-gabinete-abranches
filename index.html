@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+(function(){ var d=document.documentElement;
+  function modo(){ var toque=(window.matchMedia&&matchMedia("(pointer:coarse)").matches)||("ontouchstart" in window);
+    var tela=screen.width||9999, w=window.innerWidth||d.clientWidth;
+    d.classList.toggle("m1100", w<=1100 || (toque && tela<=1100));
+    d.classList.toggle("m900",  w<=900  || (toque && tela<=900)); }
+  modo(); window.addEventListener("resize", modo); window.addEventListener("orientationchange", modo); })();
+</script>
 <meta name="theme-color" content="#0E2A47">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Gabinete Abranches">
@@ -212,6 +220,25 @@
   table.ap .sm{font-size:11px;color:var(--muted);margin-top:3px}
   table.ap .b{display:inline-block;font-weight:700;font-size:10.5px;padding:3px 8px;border-radius:10px;white-space:nowrap;margin-bottom:3px}
   .b.g{background:#DDF0FA;color:#14608F} .b.y{background:#FCF0CC;color:#7A5B00} .b.r{background:#FCE3D6;color:#A9461B} .b.n{background:#ECEFF3;color:#4D5B6B}
+  .cadbox{margin-top:10px;background:rgba(255,255,255,.08);border-radius:10px;padding:8px 10px;color:#fff;font-size:12px}
+  .cadbox summary{cursor:pointer;font-weight:800} .cadbox .sm{color:#CFE0F0}
+  .cadbox textarea{width:100%;box-sizing:border-box;border-radius:8px;border:0;padding:7px;font:inherit;font-size:13px;resize:vertical}
+  .cadbox button{all:unset;cursor:pointer;margin-top:6px;background:var(--orange);color:#fff;font-weight:800;padding:8px 12px;border-radius:9px;font-size:12px}
+  .cadbox .cadlk{color:#FFD873;font-weight:800;text-decoration:underline;cursor:grab}
+  html.m900 .cadbox textarea{font-size:16px}
+  .pauta{display:inline-block;background:#FFF4D6;color:#7A5300;border:1px solid #EBC96A;font-weight:800;font-size:10.5px;letter-spacing:.02em;padding:3px 8px;border-radius:10px;white-space:nowrap;margin-bottom:3px}
+  .pauta.sd{background:#FFF9EA;color:#8A6A1F;border-style:dashed}
+  .ptg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .ptc{background:#FFFBF0;border:1px solid #F2DFA8;border-radius:14px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:border-color .15s}
+  .ptc:hover{border-color:var(--gold)} .ptc h4{margin:0;font-size:14px;color:var(--navy)} .ptc .pv{font-family:'Archivo Black',sans-serif;font-size:30px;color:var(--navy);line-height:1}
+  .ptc .ps{font-size:12.5px;color:var(--ink);font-weight:700} .ptc .pn{font-size:11.5px;color:var(--muted)} .ptc .pz{font-size:13px;color:var(--muted);font-weight:700;padding:8px 0}
+  .ptc button{all:unset;cursor:pointer;align-self:flex-start;margin-top:4px;font-size:12px;font-weight:800;color:#fff;background:var(--navy);padding:9px 14px;border-radius:10px}
+  .ptnav{display:flex;gap:6px;align-items:center;flex-wrap:wrap} .ptnav button{all:unset;cursor:pointer;font-size:12px;font-weight:700;padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--navy)}
+  .ptnav .pl{font-size:12.5px;font-weight:800;color:var(--navy);padding:0 6px}
+  .vtc{display:none;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px} .vtc.on{display:flex}
+  .vtc select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px;background:#fff;max-width:330px}
+  .hst{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px} .hst h4{margin:0 0 6px;font-size:12.5px;color:var(--navy)} .hst .sm{font-size:11.5px}
+  @media (max-width:900px){.ptg{grid-template-columns:1fr}}
   table.ap .tram{display:inline-block;background:#FCF0CC;color:#7A5B00;font-weight:700;font-size:11px;padding:3px 8px;border-radius:10px}
   .print.plhead{background:var(--orange);color:#fff;border-color:var(--orange);font-weight:700;margin-right:6px}
   .print.plhead2{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700;margin-right:6px}
@@ -222,79 +249,86 @@
     .s2,.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}}
   /* ================= CELULAR E TABLET (Android / iOS) — o layout de computador não muda ================= */
   .mbar,.mnav,.mback{display:none}
-  @media (max-width:1100px){
-    .mbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:40;align-items:center;gap:10px;
+  /* celular/tablet (m1100) */
+    html.m1100 .mbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:40;align-items:center;gap:10px;
           padding:calc(8px + env(safe-area-inset-top)) 12px 8px calc(12px + env(safe-area-inset-left));
           background:linear-gradient(100deg,var(--navy),var(--navy2));color:#fff;box-shadow:0 2px 10px rgba(14,42,71,.25)}
-    .mbar button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent;display:grid;place-items:center;min-width:44px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);font-size:20px;font-weight:700}
-    .mbar .mfil{font-size:12.5px;padding:0 12px;background:var(--orange)}
-    .mbar .mbrand{flex:1;min-width:0;line-height:1.05}
-    .mbar .mbrand small{display:block;font-size:9px;letter-spacing:.25em;color:var(--sky-l);font-weight:700}
-    .mbar .mbrand b{font-family:"Archivo Black",Inter,sans-serif;font-size:17px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-    .app{display:block}
-    aside{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(330px,88vw);height:100vh;height:100dvh;
+    html.m1100 .mbar button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent;display:grid;place-items:center;min-width:44px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);font-size:20px;font-weight:700}
+    html.m1100 .mbar .mfil{font-size:12.5px;padding:0 12px;background:var(--orange)}
+    html.m1100 .mbar .mbrand{flex:1;min-width:0;line-height:1.05}
+    html.m1100 .mbar .mbrand small{display:block;font-size:9px;letter-spacing:.25em;color:var(--sky-l);font-weight:700}
+    html.m1100 .mbar .mbrand b{font-family:"Archivo Black",Inter,sans-serif;font-size:17px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+    html.m1100 .app{display:block}
+    html.m1100 aside{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(330px,88vw);height:100vh;height:100dvh;
           transform:translateX(-105%);transition:transform .25s ease;padding-top:calc(18px + env(safe-area-inset-top));
           padding-bottom:env(safe-area-inset-bottom);box-shadow:8px 0 30px rgba(14,42,71,.35);overscroll-behavior:contain}
-    body.drw aside{transform:none}
-    .mback{display:block;position:fixed;inset:0;z-index:55;background:rgba(14,42,71,.45);opacity:0;pointer-events:none;transition:opacity .25s}
-    body.drw .mback{opacity:1;pointer-events:auto}
-    body.drw{overflow:hidden}
-    .mnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;
+    html.m1100 body.drw aside{transform:none}
+    html.m1100 .mback{display:block;position:fixed;inset:0;z-index:55;background:rgba(14,42,71,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+    html.m1100 body.drw .mback{opacity:1;pointer-events:auto}
+    html.m1100 body.drw{overflow:hidden}
+    html.m1100 .mnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;
           border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(14,42,71,.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
-    .mnav button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;
+    html.m1100 .mnav button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;
           padding:6px 2px;border-radius:12px;font-size:10.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.1;min-height:44px;justify-content:center}
-    .mnav button i{font-style:normal;font-size:19px;line-height:1}
-    .mnav button.on{color:var(--orange);background:#FFF1E9}
-    main{padding:calc(68px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
-    .grid{grid-template-columns:repeat(12,minmax(0,1fr))}
-    .grid>.card{grid-column:span 12!important;min-width:0}
-    .grid>.card.kpi{grid-column:span 6!important}
-    #p3[data-g="of"] .card.oft .ch, #p3[data-g="of"] .card.ofg .ch{height:380px!important}
-    #toast{left:12px;right:12px;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom))}
-    .top{flex-wrap:wrap;gap:8px}
-    .top h1{flex:1 1 100%;font-size:22px}
-  }
-  @media (max-width:900px){
-    main{padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
-    .grid{gap:10px}
-    .card{padding:12px;border-radius:12px}
-    .card h3{font-size:14.5px}
-    .kpi{gap:9px;padding:10px}
-    .kpi .ic{width:38px;height:38px;font-size:17px;border-radius:10px}
-    .kpi .v{font-size:21px}
-    .kpi .l,.kpi .d{font-size:10.5px}
-    .ch{height:260px} .ch.tall{height:340px} .ch.short{height:220px}
-    .top h1{font-size:20px}
-    .pill{padding:6px 10px;font-size:11px;cursor:pointer}
-    .print{padding:9px 12px;font-size:12px}
-    .tabs{gap:6px} .tabs button{padding:9px 12px;font-size:12.5px}
-    .rsg{gap:8px} .rs{padding:11px} .rs .rv{font-size:24px}
-    /* campos: 16px evita o zoom automático do iPhone ao tocar */
-    main input[type=search],main input[type=text],main input[type=number],main select{font-size:16px!important;min-width:0!important;max-width:none!important;flex:1 1 100%;min-height:42px}
-    main label input[type=checkbox]{width:20px;height:20px}
-    .card>div[style*="space-between"]{flex-wrap:wrap!important}
-    .card>div[style*="space-between"]>div{flex:1 1 100%;min-width:0;width:100%;flex-wrap:wrap!important}
-    main select{width:100%}
-    /* tabelas largas (mês a mês): rolam de lado dentro do quadro */
+    html.m1100 .mnav button i{font-style:normal;font-size:19px;line-height:1}
+    html.m1100 .mnav button.on{color:var(--orange);background:#FFF1E9}
+    html.m1100 main{padding:calc(68px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+    html.m1100 .grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+    html.m1100 .grid>.card{grid-column:span 12!important;min-width:0}
+    html.m1100 .grid>.card.kpi{grid-column:span 6!important}
+    html.m1100 #p3[data-g="of"] .card.oft .ch,html.m1100 #p3[data-g="of"] .card.ofg .ch{height:380px!important}
+    html.m1100 #toast{left:12px;right:12px;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom))}
+    html.m1100 .top{flex-wrap:wrap;gap:8px}
+    html.m1100 .top h1{flex:1 1 100%;font-size:22px}
+
+  /* celular/tablet (m900) */
+    html.m900 main{padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
+    html.m900 .grid{gap:10px}
+    html.m900 .card{padding:12px;border-radius:12px}
+    html.m900 .card h3{font-size:14.5px}
+    html.m900 .kpi{gap:9px;padding:10px}
+    html.m900 .kpi .ic{width:38px;height:38px;font-size:17px;border-radius:10px}
+    html.m900 .kpi .v{font-size:21px}
+    html.m900 .kpi .l,html.m900 .kpi .d{font-size:10.5px}
+    html.m900 .ch{height:260px}
+    html.m900 .ch.tall{height:340px}
+    html.m900 .ch.short{height:220px}
+    html.m900 .top h1{font-size:20px}
+    html.m900 .pill{padding:6px 10px;font-size:11px;cursor:pointer}
+    html.m900 .print{padding:9px 12px;font-size:12px}
+    html.m900 .tabs{gap:6px}
+    html.m900 .tabs button{padding:9px 12px;font-size:12.5px}
+    html.m900 .rsg{gap:8px}
+    html.m900 .rs{padding:11px}
+    html.m900 .rs .rv{font-size:24px}
+    html.m900 /* campos: 16px evita o zoom automático do iPhone ao tocar */
+    main input[type=search],html.m900 main input[type=text],html.m900 main input[type=number],html.m900 main select{font-size:16px!important;min-width:0!important;max-width:none!important;flex:1 1 100%;min-height:42px}
+    html.m900 main label input[type=checkbox]{width:20px;height:20px}
+    html.m900 .card>div[style*="space-between"]{flex-wrap:wrap!important}
+    html.m900 .card>div[style*="space-between"]>div{flex:1 1 100%;min-width:0;width:100%;flex-wrap:wrap!important}
+    html.m900 main select{width:100%}
+    html.m900 /* tabelas largas (mês a mês): rolam de lado dentro do quadro */
     #tMes{font-size:11.5px;white-space:nowrap}
-    /* tabelas de projetos, requerimentos, LAI e indicações viram cartões */
-    table.ap,table.ap tbody{display:block;width:100%}
-    table.ap thead{display:none}
-    table.ap tr{display:block;border:1px solid #E6EDF5;border-radius:12px;padding:10px 12px;margin:0 0 10px;background:#fff}
-    table.ap td{display:block;border:0;padding:3px 0;text-align:left;width:auto!important;white-space:normal!important}
-    table.ap td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:6px}
-    table.ap td:first-child{font-size:15px}
-    table.ap td[colspan]{background:var(--navy)!important;color:#fff!important;border-radius:10px;padding:9px 12px!important;font-size:13px!important}
-    table.ap tr:has(td[colspan]){border:0;padding:0;background:none}
-    table.ap td.n{white-space:normal}
-    table.ap .clamp{-webkit-line-clamp:5}
-    .adf{justify-content:flex-start} .adf input{width:90px;min-height:40px;font-size:16px} .adf button{padding:10px 14px;font-size:14px}
-    .adx{padding:6px 8px;font-size:13px}
-    table.ap a.lkn{display:inline-block;padding:2px 0}
-    .bars .row{grid-template-columns:1fr 56px 56px;font-size:11.5px}
-    dialog#dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
-    #frm .grid{grid-template-columns:1fr;max-height:calc(100dvh - 140px)}
-  }
+    html.m900 /* tabelas de projetos,html.m900 requerimentos,html.m900 LAI e indicações viram cartões */
+    table.ap,html.m900 table.ap tbody{display:block;width:100%}
+    html.m900 table.ap thead{display:none}
+    html.m900 table.ap tr{display:block;border:1px solid #E6EDF5;border-radius:12px;padding:10px 12px;margin:0 0 10px;background:#fff}
+    html.m900 table.ap td{display:block;border:0;padding:3px 0;text-align:left;width:auto!important;white-space:normal!important}
+    html.m900 table.ap td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+    html.m900 table.ap td:first-child{font-size:15px}
+    html.m900 table.ap td[colspan]{background:var(--navy)!important;color:#fff!important;border-radius:10px;padding:9px 12px!important;font-size:13px!important}
+    html.m900 table.ap tr:has(td[colspan]){border:0;padding:0;background:none}
+    html.m900 table.ap td.n{white-space:normal}
+    html.m900 table.ap .clamp{-webkit-line-clamp:5}
+    html.m900 .adf{justify-content:flex-start}
+    html.m900 .adf input{width:90px;min-height:40px;font-size:16px}
+    html.m900 .adf button{padding:10px 14px;font-size:14px}
+    html.m900 .adx{padding:6px 8px;font-size:13px}
+    html.m900 table.ap a.lkn{display:inline-block;padding:2px 0}
+    html.m900 .bars .row{grid-template-columns:1fr 56px 56px;font-size:11.5px}
+    html.m900 dialog#dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+    html.m900 #frm .grid{grid-template-columns:1fr;max-height:calc(100dvh - 140px)}
+
   @media print{.mbar,.mnav,.mback{display:none!important}}
   @media print{aside,.print,.tools .btn,.more{display:none!important} .app{grid-template-columns:1fr} .page{display:block!important;break-after:page}
     .page.list{display:none!important} dialog{display:none!important} body.printlist .page{display:none!important} body.printlist .page.on{display:block!important}
@@ -342,7 +376,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   const NAO = ["Carvalho Florence", "Especialidade de Saúde", "Casa Jovem", "Natação"];
   const AREAS_SENS = ["Saúde", "Educação", "Assistência Social"];
   function anon(t, area) {
-    if (!t || !AREAS_SENS.includes(area) || NAO.some(x => t.includes(x))) return t || "";
+    if (!t || !(AREAS_SENS.includes(area) || !area || area === "A classificar") || NAO.some(x => t.includes(x))) return t || "";   // ainda sem área: trata como sensível
     return t.replace(RX1, rep).replace(RX2, rep).replace(/\.\./g, ".");
   }
   const IDN = /((?:CNS|CRA|SUS|CPF|RG|NIS|cart[ãa]o(?: do SUS| SUS| nacional de sa[úu]de)?)\s*(?:sob\s+(?:o\s+)?)?(?:n[º°o.]*\s*)?[:\-]?\s*)(\d[\d.\-\/ ]{2,}\d)/gi;
@@ -388,7 +422,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const REQSID = {};
     const anos = sheetNames.filter(n => /^\d{4}$/.test(n.trim())).sort().reverse();
     for (const y of anos) for (const r of rows(y, "Nº REQ")) {
-      const dp = r["Data do Protocolo"], ar = s(r["Área"]);
+      const dp = r["Data do Protocolo"], ar = s(r["Área"]) || "A classificar";
       D.req.push({ a: +y, m: dp ? dp.getMonth() + 1 : 0, ar, sb: s(r["Subárea"]), st: s(r["Situação"]), rv: s(r["Resultado da Votação"]),
         vc: num(r["Votos Contrários"]), vf: num(r["Votos Favoráveis"]), sid: num(r["ID no Sistema"]),
         n: s(r["Nº REQ"]), proc: s(r["Processo"]), dt: fmt(dp), em: mask(anon(s(r["Ementa / Resumo da Solicitação"]), ar)) });
@@ -444,7 +478,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 <div class="mbar" role="banner"><button class="mmenu" aria-label="Abrir menu, planilha e filtros">☰</button>
   <div class="mbrand"><small>GABINETE</small><b>CARLOS ABRANCHES</b></div><button class="mfil" aria-label="Filtros de ano e área">Filtros</button></div>
 <div class="mback"></div>
-<nav class="mnav" aria-label="Páginas"><button data-p="p1" class="on"><i>📊</i>Visão Geral</button><button data-p="p2"><i>📅</i>Ano x Ano</button><button data-p="p3"><i>⚖</i>Proposituras</button><button data-p="p4"><i>📍</i>Indicações</button></nav>
+<nav class="mnav" aria-label="Páginas"><button data-p="p1" class="on"><i>📊</i>Visão</button><button data-p="p2"><i>📅</i>Ano x Ano</button><button data-p="p5"><i>📄</i>Requerim.</button><button data-p="p4"><i>📍</i>Indicações</button><button data-p="p3"><i>⚖</i>Proposit.</button></nav>
 <div class="app">
 <aside>
   <div class="brand">
@@ -457,8 +491,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   <nav id="nav">
     <button data-p="p1" class="on">Visão Geral</button>
     <button data-p="p2">Comparação Ano x Ano</button>
-    <button data-p="p3">Proposituras, LAI e Ofícios</button>
+    <button data-p="p5">Requerimentos</button>
     <button data-p="p4">Indicações</button>
+    <button data-p="p3">Proposituras, LAI e Ofícios</button>
     <div class="navlbl">PLANILHA</div>
     <div class="side-c">
       <div class="st" id="plst"></div>
@@ -480,6 +515,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     <label class="t">Área <span class="hint" style="color:#CFE3F3">(vale para requerimentos)</span></label>
     <div class="areas" id="areas"></div>
     <button class="reset" id="reset">limpar filtros</button>
+    <div class="hint" style="color:#BFD3E6;margin-top:12px">Versão do painel: 08/12/2026 · celular 2</div>
   </div>
   <div class="stripe"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </aside>
@@ -500,6 +536,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       <div class="card kpi s3"><div class="ic" style="background:var(--sky)">%</div><div><div class="v" id="k3"></div><div class="l">Taxa de resposta</div><div class="d flat">respostas ÷ pedidos de informação</div></div></div>
       <div class="card kpi s3"><div class="ic" style="background:var(--yellow);color:var(--navy)">⏳</div><div><div class="v" id="k4"></div><div class="l">Em andamento</div><div class="d flat">encaminhados ou aguardando</div></div></div>
 
+      <div class="card s12" id="pauta"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div><h3>Pauta semanal de votação</h3><div class="sub">lida da coluna Situação da planilha: "VOTAÇÃO EM PLENÁRIO" + data da sessão · semana de segunda a domingo (horário de Brasília) · clique num quadro para ver os documentos</div></div>
+        <div class="ptnav"><button id="ptAnt" aria-label="Semana anterior">‹ Semana anterior</button><span class="pl" id="ptSem"></span><button id="ptProx" aria-label="Próxima semana">Próxima semana ›</button><button id="ptHoje">Semana atual</button></div></div>
+        <div class="ptg"><div class="ptc" id="ptReq" role="button" tabindex="0"></div><div class="ptc" id="ptPl" role="button" tabindex="0"></div></div></div>
       <div class="card s12" id="resumo"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div><h3 id="rsT">Produção do gabinete</h3><div class="sub">totais por tipo · escolha o período · clique num quadro para ver a lista · requerimentos de todas as áreas</div></div>
         <div class="tabs" id="rsTabs"></div></div>
         <div class="rsg" id="rsG"></div></div>
@@ -522,12 +561,20 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       <div class="card s7"><h3>Ano atual e ano anterior por mês</h3><div class="sub">filtro de área aplicado</div><div class="ch"><canvas id="cComp"></canvas></div></div>
       <div class="card s5" style="grid-row:span 2"><h3>Requerimentos por área e subárea</h3><div class="sub">▸ abre as subáreas · clique no nome da área para filtrar o painel · <a id="togAll" style="color:var(--sky);cursor:pointer;font-weight:700">recolher todas</a></div><div class="bars" id="tArea"></div></div>
       <div class="card s7"><h3>Variação por mês</h3><div class="sub">em número de requerimentos · azul: acima do ano anterior · laranja: abaixo</div><div class="ch short"><canvas id="cVar"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- ===== Requerimentos ===== -->
+  <section class="page" id="p5">
+    <div class="grid">
       <div class="card s12" id="reqL"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div><h3 id="reqT">Requerimentos</h3><div class="sub">ano selecionado e anterior · número (abre a íntegra na Câmara), processo, protocolo, ementa, área e situação · clique na ementa para ler inteira · nomes de munícipes abreviados e documentos omitidos (LGPD) · segue o filtro de Área do menu</div></div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <input type="search" id="reqQ" placeholder="Buscar número, processo, ementa, área…" style="padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px;min-width:250px">
           <select id="reqSt" style="padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px;background:#fff;max-width:220px"></select>
           <label class="sub" style="display:flex;gap:6px;align-items:center;cursor:pointer;margin:0"><input type="checkbox" id="reqAll"> só o ano selecionado</label></div></div>
-        <table class="ap"><thead><tr><th>Requerimento</th><th>Processo</th><th>Protocolo</th><th style="width:44%">Ementa</th><th>Área / subárea</th><th>Situação</th></tr></thead><tbody id="reqB"></tbody></table>
+        <div class="vtc" id="reqVt"><select id="reqPer" aria-label="Data da votação"></select><select id="reqAno" aria-label="Ano do requerimento"></select><span class="sub" id="reqVtInfo"></span></div>
+        <table class="ap"><thead id="reqH"><tr><th>Requerimento</th><th>Processo</th><th>Protocolo</th><th style="width:44%">Ementa</th><th>Área / subárea</th><th>Situação</th></tr></thead><tbody id="reqB"></tbody></table>
+        <div class="hst" id="reqHist" hidden></div>
         <div style="text-align:center;margin-top:12px"><button id="reqMore" style="all:unset;cursor:pointer;font-size:12px;font-weight:700;color:#fff;background:var(--navy);padding:8px 14px;border-radius:10px">mostrar mais</button></div></div>
     </div>
   </section>
@@ -559,9 +606,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       <div class="card s12" data-g="pl" id="aprov"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><h3 id="aprovT">Projetos aprovados</h3><div class="sub">projetos de lei e decretos legislativos (PDL) · pesquise ou escolha a situação · desmarque “todos os anos” para ver só o ano selecionado</div>
         <div class="sub" id="aprovAd" style="margin-top:4px;color:var(--navy)"></div></div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input type="search" id="plQ" placeholder="Buscar número, processo, assunto, lei…" style="padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px;min-width:250px">
-        <select id="plS" style="padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px;background:#fff"><option value="apr">Só aprovados</option><option value="all">Todas as situações</option><option value="tram">Em tramitação</option><option value="rej">Rejeitados nas Comissões</option><option value="arq">Retirados / arquivados</option></select>
+        <select id="plS" style="padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px;background:#fff"><option value="apr">Só aprovados</option><option value="all">Todas as situações</option><option value="tram">Em tramitação</option><option value="vot">Para votação</option><option value="rej">Rejeitados nas Comissões</option><option value="arq">Retirados / arquivados</option></select>
         <label class="sub" style="display:flex;gap:6px;align-items:center;cursor:pointer;margin:0"><input type="checkbox" id="aprovAll" checked> todos os anos</label></div></div>
-        <table class="ap"><thead><tr><th>Propositura</th><th>Processo</th><th>Apresentação</th><th>Ementa</th><th>Situação / norma gerada</th><th title="Número informado pelo gabinete na planilha">Adiamentos</th></tr></thead><tbody id="aprovB"></tbody></table></div>
+        <div class="vtc" id="plVt"><select id="plPer" aria-label="Data da votação"></select><span class="sub" id="plVtInfo"></span></div>
+        <table class="ap"><thead><tr><th>Propositura</th><th>Processo</th><th>Apresentação</th><th>Ementa</th><th>Situação / norma gerada</th><th title="Número informado pelo gabinete na planilha">Adiamentos</th></tr></thead><tbody id="aprovB"></tbody></table>
+        <div class="hst" id="plHist" hidden></div></div>
     </div>
   </section>
   <!-- ===== Página 4: Indicações ===== -->
@@ -630,7 +679,7 @@ const SIT_G = [["Respondido / aprovado",["Resposta Recebida","Aprovado"],C.sky],
   ["Em andamento",["Encaminhado à Prefeitura","Aguardando Resposta","Em tramitação","Ofício enviado ao órgão competente"],C.gold],
   ["Arquivado / rejeitado",["Arquivado"],C.cur],["Retirado / outros",["Retirada da Propositura","Lei de Acesso à Informação","Sem registro"],C.grey]];
 const PL_G = [["Aprovados (leis e decretos)",s=>s.startsWith("Aprovado"),C.sky],
-  ["Em tramitação",s=>["Em discussão e votação","Aguardando parecer do relator","Aguardando inclusão em pauta"].includes(s),C.gold],
+  ["Em tramitação",s=>["Em discussão e votação","Aguardando parecer do relator","Aguardando inclusão em pauta"].includes(s)||ehPauta(s),C.gold],
   ["Rejeitados nas Comissões",s=>s==="Rejeitado nas Comissões",C.cur],["Retirados / arquivados",s=>/Retirado|Arquivado/.test(s),C.grey]];
 const LAI_G = [["Deferido (respondido)",C.sky],["Em diligência (aguardando)",C.gold],["Indeferido",C.cur],["Arquivado por desinteresse do requerente",C.grey]];
 const OFOK = o => o.st!=="Cancelado" && o.st!=="Não enviado";
@@ -676,7 +725,7 @@ const cVar = new Chart(document.getElementById("cVar"),{type:"bar",data:{labels:
 const cPL = mkDonut("cPL"), cLAI = mkDonut("cLAI");
 const cOf = mkBar("cOf", true);
 const cIndM = mkBar("cIndM", false), cIndT = mkBar("cIndT", true), cIndB = mkBar("cIndB", false);
-const IND = {lim: 100}, REQ = {lim: 100};
+const IND = {lim: 100}, REQ = {lim: 100, vt: "todas"};
 const cPLt = mkBar("cPLt", true), cLAIr = mkBar("cLAIr", false), cLAIt = mkBar("cLAIt", false), cOfg = mkBar("cOfg", true), cOfs = mkBar("cOfs", true);
 const cArea = mkBar("cArea", false, {onClick:(e,els,ch)=>{if(!els.length)return;toggleOnly(ch.data.labels[els[0].index]);}});
 
@@ -706,13 +755,14 @@ document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
 /* ---------- render ---------- */
 /* ---------- celular: menu lateral, navegação inferior e tabelas em cartões ---------- */
 (function(){
+  const d1100 = () => document.documentElement.classList.contains("m1100");
   const B = document.body, abrir = (alvo) => { B.classList.add("drw"); if (alvo) setTimeout(() => { const el = document.querySelector(alvo); if (el) el.scrollIntoView({ block: "start" }); }, 260); };
   const fechar = () => B.classList.remove("drw");
   document.querySelector(".mmenu").onclick = () => abrir();
   document.querySelector(".mfil").onclick = () => abrir(".flt");
   document.querySelector(".mback").onclick = fechar;
   document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
-  ["pillY", "pillA"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", () => { if (innerWidth <= 1100) abrir(".flt"); }); });
+  ["pillY", "pillA"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("click", () => { if (d1100()) abrir(".flt"); }); });
   const sinc = () => { const on = document.querySelector("#nav button.on[data-p]"); document.querySelectorAll(".mnav button").forEach(b => b.classList.toggle("on", !!on && b.dataset.p === on.dataset.p)); };
   document.querySelectorAll(".mnav button").forEach(b => b.onclick = () => { const n = document.querySelector(`#nav button[data-p="${b.dataset.p}"]`); if (n) n.click(); sinc(); window.scrollTo(0, 0); });
   document.querySelectorAll("#nav button[data-p]").forEach(b => b.addEventListener("click", () => { fechar(); sinc(); }));
@@ -724,7 +774,7 @@ document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
   /* na versão com login, abre o menu para a pessoa entrar */
   const g = document.getElementById("gbtn");
   if (g) new MutationObserver(() => {
-    if (!g.hidden && innerWidth <= 1100 && !B.dataset.abriuLogin) { B.dataset.abriuLogin = 1; abrir("#gbtn"); }
+    if (!g.hidden && d1100() && !B.dataset.abriuLogin) { B.dataset.abriuLogin = 1; abrir("#gbtn"); }
     else if (g.hidden && B.dataset.abriuLogin === "1") { B.dataset.abriuLogin = 2; fechar(); }      // entrou: fecha o menu
   }).observe(g, { attributes: true, attributeFilter: ["hidden"] });
   /* gráficos de barras deitadas: mais altura no celular para os nomes não se sobreporem */
@@ -734,16 +784,106 @@ document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
       const box = c.canvas && c.canvas.parentNode; if (!box || !box.classList.contains("ch")) return;
       if (box.dataset.hOrig === undefined) box.dataset.hOrig = box.style.height || "";
       const deitado = c.options && c.options.indexAxis === "y", n = (c.data.labels || []).length;
-      const alvo = innerWidth <= 900 && deitado && n > 6 ? Math.max(300, n * 34 + 70) + "px" : box.dataset.hOrig;
+      const alvo = document.documentElement.classList.contains("m900") && deitado && n > 6 ? Math.max(300, n * 34 + 70) + "px" : box.dataset.hOrig;
       if (box.style.height !== alvo) { box.style.height = alvo; c.resize(); }
     });
   };
-  window.addEventListener("resize", () => { if (innerWidth > 1100) fechar(); ajustaGraficos(); });
+  window.addEventListener("resize", () => { if (!d1100()) fechar(); ajustaGraficos(); });
 })();
+
+/* ================= PAUTA DE VOTAÇÃO =================
+   Lida só da coluna "Situação": requerimentos (abas anuais) e projetos/demais proposições (aba Projetos de Lei).
+   Reconhece "VOTAÇÃO EM PLENÁRIO" sem diferenciar maiúsculas, acentos, espaços ou quebras de linha; a data (DD/MM/AAAA)
+   é a da sessão — nunca a de protocolo/apresentação. Sem data (ou data inválida): grupo "Data da sessão não informada".
+   Nenhuma data é fixada no código: a semana de referência é a atual, no horário de Brasília. */
+const PT = { sem: null, hist: [] };
+const p2 = n => (n < 10 ? "0" : "") + n;
+const semAcU = t => String(t == null ? "" : t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/\s+/g, " ").trim();
+function pautaInfo(st){
+  const t = semAcU(st), m = t.match(/VOTACAO\s*EM\s*PLENARIO/); if (!m) return null;
+  const rx = /(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})/, d = t.slice(m.index + m[0].length).match(rx) || t.match(rx);
+  if (!d) return { data: "" };
+  const dd = +d[1], mm = +d[2], aa = +d[3], ok = aa >= 2000 && aa <= 2100 && mm >= 1 && mm <= 12 && dd >= 1 && dd <= new Date(aa, mm, 0).getDate();
+  return ok ? { data: aa + "-" + p2(mm) + "-" + p2(dd) } : { data: "", invalida: d[0].replace(/\s/g, "") };
+}
+const ehPauta = st => !!pautaInfo(st);
+const hojeSP = () => window.__HOJE || new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+const isoD = iso => { const [a, m, d] = iso.split("-").map(Number); return new Date(Date.UTC(a, m - 1, d)); };
+const somaDias = (iso, n) => { const x = isoD(iso); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const segundaDe = iso => somaDias(iso, -((isoD(iso).getUTCDay() + 6) % 7));
+const brD = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : "";
+const DIAS = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
+const diaSem = iso => iso ? DIAS[isoD(iso).getUTCDay()] : "";
+const sessaoTxt = iso => iso ? diaSem(iso) + ", " + brD(iso) : "Data da sessão não informada";
+const TIPO_ORD = ["PL", "PLC", "PDL", "PR", "PELO"];
+const ordTipo = sg => { const i = TIPO_ORD.indexOf(sg); return i < 0 ? 50 : i; };
+const porTipo = arr => { const c = {}; arr.forEach(p => { const k = p.sg || "Outros"; c[k] = (c[k] || 0) + 1; }); return Object.keys(c).sort((a, b) => ordTipo(a) - ordTipo(b) || a.localeCompare(b)).map(k => c[k] + " " + k).join(" · "); };
+function pautaBadge(st){
+  const p = pautaInfo(st); if (!p) return "";
+  return p.data ? `<span class="pauta" title="${esc(st)}">VOTAÇÃO EM PLENÁRIO — ${brD(p.data)}</span>`
+    : `<span class="pauta sd" title="${esc(st)}">VOTAÇÃO EM PLENÁRIO — data não informada${p.invalida ? " (data inválida: " + esc(p.invalida) + ")" : ""}</span>`;
+}
+/* filtro de período: todas | atual | prox | ant | semdata | w:AAAA-MM-DD (semana) | d:AAAA-MM-DD (sessão) */
+function noPeriodo(data, per){
+  const h = segundaDe(hojeSP()), na = (seg) => !!data && data >= seg && data <= somaDias(seg, 6);
+  if (!per || per === "todas") return true; if (per === "semdata") return !data;
+  if (per === "atual") return na(h); if (per === "prox") return na(somaDias(h, 7)); if (per === "ant") return na(somaDias(h, -7));
+  if (per.startsWith("w:")) return na(per.slice(2)); if (per.startsWith("d:")) return data === per.slice(2);
+  return true;
+}
+function opcoesPeriodo(itens, atual){       // itens: [{data}] da pauta ativa (já filtrados pelos demais filtros)
+  const ds = {}; let sd = 0; itens.forEach(x => { if (x.data) ds[x.data] = (ds[x.data] || 0) + 1; else sd++; });
+  const h = segundaDe(hojeSP()), n = per => itens.filter(x => noPeriodo(x.data, per)).length;
+  const o = [["todas", "Todas as datas (" + itens.length + ")"], ["atual", "Semana atual (" + n("atual") + ")"], ["prox", "Próxima semana (" + n("prox") + ")"], ["ant", "Semana anterior (" + n("ant") + ")"]];
+  if (atual && atual.startsWith("w:")) o.push([atual, "Semana de " + brD(atual.slice(2)).slice(0, 5) + " a " + brD(somaDias(atual.slice(2), 6)) + " (" + n(atual) + ")"]);
+  Object.keys(ds).sort().forEach(d => o.push(["d:" + d, sessaoTxt(d) + " (" + ds[d] + ")"]));
+  if (atual && atual.startsWith("d:") && !ds[atual.slice(2)]) o.push([atual, sessaoTxt(atual.slice(2)) + " (0)"]);
+  o.push(["semdata", "Sem data informada (" + sd + ")"]);
+  return o;
+}
+function histDaSessao(tipo, per, ativos){    // histórico privado: documentos que estiveram na pauta e já saíram dela
+  if (!PT.hist.length || !per || per === "todas" || per === "semdata") return [];
+  const at = new Set(ativos.map(x => String(x.sid || x.n || x.id))), vistos = {};
+  PT.hist.filter(h => h.evento === "saiu da pauta" && (tipo === "REQ" ? h.tipo === "REQ" : h.tipo !== "REQ") && noPeriodo(h.sessao, per))
+    .forEach(h => { const k = h.tipo + "|" + (h.id || h.numero) + "|" + h.sessao; if (!at.has(String(h.id || h.numero))) vistos[k] = h; });
+  return Object.values(vistos).sort((a, b) => (a.sessao || "9").localeCompare(b.sessao || "9") || String(a.numero).localeCompare(String(b.numero)));
+}
+function mostraHist(el, lista, rotulo){
+  el.hidden = !lista.length; if (!lista.length) { el.innerHTML = ""; return; }
+  el.innerHTML = `<h4>Histórico da pauta neste período · ${lista.length} ${rotulo} que já não aguarda(m) votação</h4>` + lista.map(h =>
+    `<div class="sm">• <b>${esc(h.numero)}</b> — sessão ${h.sessao ? brD(h.sessao) : "sem data"} → ${esc(h.resultado || h.situacaoPosterior || "—")} <span style="color:var(--muted)">(atualizado em ${esc(hm(h.atualizadoEm))})</span></div>`).join("");
+}
+/* ir da Visão Geral para a lista, já filtrada */
+function irPauta(tipo, per){
+  if (tipo === "REQ") { document.querySelector('#nav button[data-p="p5"]').click(); REQ.vt = per; const sl = document.getElementById("reqSt"); sl.dataset.want = "__vot"; }
+  else { document.querySelector('#nav button[data-p="p3"]').click(); const b = document.querySelector('#p3tabs button[data-g="pl"]'); if (b) b.click(); document.getElementById("plS").value = "vot"; PLV.vt = per; }
+  render(); window.scrollTo({ top: 0, behavior: "smooth" });
+  setTimeout(() => { const el = document.getElementById(tipo === "REQ" ? "reqL" : "aprov"); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); }, 120);
+}
+const PLV = { vt: "todas" };
+function renderPauta(){
+  const seg = PT.sem || segundaDe(hojeSP()), fim = somaDias(seg, 6), atual = seg === segundaDe(hojeSP());
+  document.getElementById("ptSem").textContent = "Semana de " + brD(seg).slice(0, 5) + " a " + brD(fim) + (atual ? " · semana atual" : "");
+  const reqs = D.req.map(r => ({ r, p: pautaInfo(r.st) })).filter(x => x.p), pls = D.pl.map(x => ({ x, p: pautaInfo(x.st) })).filter(o => o.p);
+  const naSem = d => !!d && d >= seg && d <= fim;
+  const card = (el, titulo, itens, rot, btn, tipo, extra) => {
+    const ds = {}; itens.filter(i => naSem(i.p.data)).forEach(i => { (ds[i.p.data] = ds[i.p.data] || []).push(i); });
+    const datas = Object.keys(ds).sort(), sd = itens.filter(i => !i.p.data).length, hist = histDaSessao(tipo, "w:" + seg, itens.map(i => i.r || i.x)).length;
+    const per = datas.length === 1 ? "d:" + datas[0] : "w:" + seg;
+    el.innerHTML = `<h4>${titulo}</h4>` + (datas.length ? datas.map(d => `<div><div class="ps">${diaSem(d)} · ${brD(d)}</div><div class="pv">${ds[d].length}</div><div class="pn">${ds[d].length === 1 ? rot[0] : rot[1]} ${rot[2]}${ds[d].length === 1 ? "" : "s"}${extra ? " · " + extra(ds[d]) : ""}</div></div>`).join("")
+      : `<div class="pz">Nenhuma proposição pautada nesta semana</div>`) +
+      (sd ? `<div class="pn">+ ${sd} marcado${sd === 1 ? "" : "s"} para votação sem data da sessão</div>` : "") + (hist ? `<div class="pn">${hist} já votado(s) ou retirado(s) da pauta nesta semana (histórico)</div>` : "") +
+      `<button type="button">${btn}</button>`;
+    el.onclick = () => irPauta(tipo, per); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); irPauta(tipo, per); } };
+  };
+  card(document.getElementById("ptReq"), "📄 Requerimentos para votação", reqs, ["requerimento", "requerimentos", "pautado"], "Ver requerimentos para votação", "REQ");
+  card(document.getElementById("ptPl"), "⚖ Projetos para votação", pls, ["proposição", "proposições", "pautada"], "Ver projetos para votação", "PROJ", arr => porTipo(arr.map(o => o.x)));
+}
 
 /* ---------- Visão Geral: totais por período (2025, 2026 ou somados) ---------- */
 const RS = { per: "todos" };
 function renderResumo(){
+  try { renderPauta(); } catch (e) { console.error(e); }
   setTimeout(() => window.ajustaGraficos && ajustaGraficos(), 0);
   const anos = [...new Set([...D.req, ...D.pl, ...(D.ind||[]), ...D.of, ...D.lai].map(x => x.a).filter(a => a >= 2000))].sort();
   if (RS.per !== "todos" && !anos.includes(+RS.per)) RS.per = "todos";
@@ -760,7 +900,7 @@ function renderResumo(){
   const Q = [
     { ic: "⚖", l: "Projetos de Lei", v: pl.filter(isLei).length, d: [`PL ${pl.filter(p=>p.sg==="PL").length} · PLC ${pl.filter(p=>p.sg==="PLC").length} · aprovados ${pl.filter(p=>isLei(p)&&apr(p)).length}`, det(D.pl, isLei)], go: ["p3","pl"] },
     { ic: "📚", l: "Todos os projetos", v: pl.length, d: [(tipos || "nenhum") + (outros ? ` · outros ${outros}` : "") + ` · aprovados ${pl.filter(apr).length}`, det(D.pl)], go: ["p3","pl"] },
-    { ic: "📄", l: "Requerimentos", v: D.req.filter(noP).length, d: [det(D.req)], go: ["p2"] },
+    { ic: "📄", l: "Requerimentos", v: D.req.filter(noP).length, d: [det(D.req)], go: ["p5"] },
     { ic: "📍", l: "Indicações", v: (D.ind||[]).filter(noP).length, d: [det(D.ind||[])], go: ["p4"] },
     { ic: "✉", l: "Ofícios enviados", v: D.of.filter(o => noP(o) && OFOK(o)).length, d: [det(D.of, OFOK)], go: ["p3","of"] },
     { ic: "🔎", l: "Pedidos LAI", v: D.lai.filter(l => noP(l) && lai(l)).length, d: [det(D.lai, lai)], go: ["p3","lai"] }
@@ -780,7 +920,7 @@ var render = function(){
   document.getElementById("pillY").textContent="Ano: "+y;
   document.getElementById("pillA").textContent= S.areas.size===AREAS.length?"Áreas: todas": S.areas.size===1?"Área: "+[...S.areas][0]: "Áreas: "+S.areas.size+" selecionadas";
   const cur=reqY(y), prev=reqY(py);
-  const nSt=(arr,list)=>arr.filter(r=>list.includes(r.st)).length;
+  const nSt=(arr,list)=>arr.filter(r=>list.includes(r.st)||(list===SIT_G[1][1]&&ehPauta(r.st))).length;
   const resp=a=>a.filter(r=>r.st==="Resposta Recebida").length;
   const pinf=a=>a.filter(r=>r.sb==="Pedido de Informação").length;
   // KPIs p1
@@ -860,9 +1000,17 @@ var render = function(){
     const dk=t=>{const m=(t||"").match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?+(m[3]+m[2]+m[1]):0;};
     const nz=t=>(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(), q=nz(document.getElementById("plQ").value), sit=document.getElementById("plS").value;
     const gi=p=>PL_G.findIndex(g=>g[1](p.st));
-    const ok={apr:p=>gi(p)===0, all:()=>true, tram:p=>gi(p)===1, rej:p=>gi(p)===2, arq:p=>gi(p)===3}[sit];
-    const ap=D.pl.filter(p=>ok(p)&&(all||p.a===y)&&(!q||nz([p.id,p.proc,p.em,nmEf(p),p.st,p.tm].join(" ")).includes(q))).sort((a,b)=>b.a-a.a||dk(b.dt)-dk(a.dt));
-    const stb0=p=>nmEf(p)?`<span class="lei"${nmEd(p)?` title="editado no painel${NMP[p.id].por?" por "+esc(NMP[p.id].por):""}${NMP[p.id].em?" em "+esc(hm(NMP[p.id].em)):""}"`:""}>${esc(nmEf(p))}</span>${nmEd(p)?`<div class="sm">norma informada no painel</div>`:""}`:gi(p)===0?`<span class="tram">aprovado · aguardando norma</span>`
+    const ok={apr:p=>gi(p)===0, all:()=>true, tram:p=>gi(p)===1, vot:p=>ehPauta(p.st), rej:p=>gi(p)===2, arq:p=>gi(p)===3}[sit];
+    const VOT=sit==="vot";
+    let ap=D.pl.filter(p=>ok(p)&&(all||p.a===y)&&(!q||nz([p.id,p.proc,p.em,nmEf(p),p.st,p.tm].join(" ")).includes(q))).sort((a,b)=>b.a-a.a||dk(b.dt)-dk(a.dt));
+    document.getElementById("plVt").classList.toggle("on",VOT);
+    if(VOT){
+      const it=ap.map(p=>Object.assign({p},pautaInfo(p.st))), sp=document.getElementById("plPer");
+      sp.innerHTML=opcoesPeriodo(it,PLV.vt).map(([v,t])=>`<option value="${v}"${v===PLV.vt?" selected":""}>${esc(t)}</option>`).join("");
+      if(sp.value!==PLV.vt){ sp.value="todas"; PLV.vt="todas"; }
+      ap=it.filter(x=>noPeriodo(x.data,PLV.vt)).sort((a,b)=>(a.data||"9999").localeCompare(b.data||"9999")||ordTipo(a.p.sg)-ordTipo(b.p.sg)||String(a.p.id).localeCompare(String(b.p.id),"pt",{numeric:true})).map(x=>x.p);
+    }
+    const stb0=p=>!nmEf(p)&&ehPauta(p.st)?pautaBadge(p.st):nmEf(p)?`<span class="lei"${nmEd(p)?` title="editado no painel${NMP[p.id].por?" por "+esc(NMP[p.id].por):""}${NMP[p.id].em?" em "+esc(hm(NMP[p.id].em)):""}"`:""}>${esc(nmEf(p))}</span>${nmEd(p)?`<div class="sm">norma informada no painel</div>`:""}`:gi(p)===0?`<span class="tram">aprovado · aguardando norma</span>`
       :`<span class="b ${gi(p)===1?"y":gi(p)===2?"r":"n"}">${esc(p.st)}</span>`;
     const stb=p=>edBox("nm", p, stb0(p))+(p.cam&&p.cam.st?`<div class="sm" title="situação no sistema da Câmara">Câmara: ${esc(p.cam.st)}${p.cam.fs?" · "+esc(p.cam.fs):""}${p.cam.um?" ("+esc(p.cam.um.slice(8,10)+"/"+p.cam.um.slice(5,7)+"/"+p.cam.um.slice(0,4))+")":""}</div>`:"");
     const adc=p=>edBox("ad", p, adc0(p));
@@ -870,12 +1018,23 @@ var render = function(){
         :`<span class="sm" title="não informado">${p.cam&&p.cam.adst?esc(p.cam.adst):"—"}</span>`):`<span style="font-family:'Archivo Black';font-size:17px;color:${p.ad>=5?"#C0392B":p.ad>=3?"var(--orange)":p.ad>=1?"#B8860B":"var(--navy)"}">${p.ad}</span>`;
     const row=p=>`<tr><td class="k">${linkNum(p.id||p.sg, p.sid, p.cam)}</td><td class="n">${esc(p.proc||"–")}</td><td class="n">${esc(p.dt||"")}</td><td>${esc(p.em||"")}</td><td>${stb(p)}</td><td style="text-align:center">${adc(p)}</td></tr>`;
     const grp=(t,arr)=>arr.length?`<tr><td colspan="6" style="background:#F3F7FB;font-weight:800;color:var(--navy);font-size:12px">${t} · ${arr.length}</td></tr>`+arr.map(row).join(""):"";
-    const nomeS={apr:"aprovados",all:"apresentados",tram:"em tramitação",rej:"rejeitados nas Comissões",arq:"retirados / arquivados"}[sit];
+    const nomeS={apr:"aprovados",all:"apresentados",tram:"em tramitação",vot:"para votação",rej:"rejeitados nas Comissões",arq:"retirados / arquivados"}[sit];
     const gPL=ap.filter(p=>p.sg!=="PDL"), gPDL=ap.filter(p=>p.sg==="PDL");
     document.getElementById("aprovT").textContent=`Projetos ${nomeS} ${all?"(todos os anos)":"em "+y} · ${gPL.length} ${gPL.length===1?"projeto":"projetos"} de lei + ${gPDL.length} ${gPDL.length===1?"decreto legislativo":"decretos legislativos"}`+(q?" · com a busca":"");
     AD_ROWS.length=0; ap.forEach(p=>AD_ROWS.push(p));
+    if(VOT){
+      const datas=[...new Set(ap.map(p=>pautaInfo(p.st).data))];
+      document.getElementById("aprovT").textContent=`Projetos para votação em plenário · ${ap.length} ${ap.length===1?"proposição":"proposições"}`+(ap.length?` (${porTipo(ap)})`:"")+(datas.length===1&&datas[0]?` — ${sessaoTxt(datas[0])}`:"")+(all?"":` · apresentados em ${y}`)+(q?" · com a busca":"");
+      document.getElementById("plVtInfo").textContent=ap.length?"agrupados pela data da sessão, em ordem cronológica · a data vem da coluna Situação (não da apresentação)":"";
+      document.getElementById("aprovB").innerHTML=ap.length? datas.map(d=>{const g=ap.filter(p=>pautaInfo(p.st).data===d);
+          return `<tr><td colspan="6" style="background:#FFF6DF;font-weight:800;color:#6B4A00;font-size:12px">${sessaoTxt(d)} · ${g.length} ${g.length===1?"proposição":"proposições"} (${porTipo(g)})</td></tr>`+g.map(row).join("");}).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:#5A6B80">Nenhuma proposição pautada${PLV.vt!=="todas"?" neste período":""}.</td></tr>`;
+      mostraHist(document.getElementById("plHist"), histDaSessao("PROJ",PLV.vt,ap), "proposição(ões)");
+    } else {
+    document.getElementById("plHist").hidden=true;
     document.getElementById("aprovB").innerHTML=ap.length? grp(`Projetos de Lei ${nomeS}`,gPL)+grp(`Projetos de Decreto Legislativo (PDL) ${nomeS}`,gPDL)
       : `<tr><td colspan="6" style="text-align:center;color:#5A6B80">Nenhum projeto encontrado com esses filtros.</td></tr>`;
+    }
     const adv=p=>adEd(p)?ADM[p.id].v:p.ad!=null?p.ad:(p.cam&&p.cam.ad!=null?p.cam.ad:null);
     const inf=ap.filter(p=>adv(p)!=null), tot=inf.reduce((t,p)=>t+adv(p),0), com=inf.filter(p=>adv(p)>0);
     const man=ap.filter(p=>adEd(p)||p.ad!=null).length, aut=inf.length-man;
@@ -935,10 +1094,37 @@ var render = function(){
     const nz=t=>(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(), q=nz(document.getElementById("reqQ").value);
     const dk=t=>{const m=(t||"").match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?+(m[3]+m[2]+m[1]):0;};
     const base=D.req.filter(r=>(r.a===y||(!so&&r.a===py))&&S.areas.has(r.ar));
-    const sts={}; base.forEach(r=>{const k=r.st||"Sem situação";sts[k]=(sts[k]||0)+1;});
-    const sl=document.getElementById("reqSt"), fS=sl.value;
-    sl.innerHTML=`<option value="">Situação: todas</option>`+Object.keys(sts).sort((a,b)=>sts[b]-sts[a]).map(k=>`<option${k===fS?" selected":""}>${esc(k)}</option>`).join("");
-    if(fS&&!sts[fS]) sl.value="";
+    const sts={}; base.forEach(r=>{if(ehPauta(r.st))return; const k=r.st||"Sem situação";sts[k]=(sts[k]||0)+1;});
+    const sl=document.getElementById("reqSt"); let fS=sl.dataset.want||sl.value; delete sl.dataset.want;
+    const vBase=D.req.filter(r=>S.areas.has(r.ar)&&ehPauta(r.st));
+    const ks=Object.keys(sts).sort((a,b)=>sts[b]-sts[a]), iT=ks.indexOf("Em tramitação");
+    const ops=ks.map(k=>`<option${k===fS?" selected":""}>${esc(k)}</option>`), opV=`<option value="__vot"${fS==="__vot"?" selected":""}>Para votação (${vBase.length})</option>`;
+    ops.splice(iT>=0?iT+1:0,0,opV);
+    sl.innerHTML=`<option value="">Situação: todas</option>`+ops.join("");
+    sl.value=fS==="__vot"||sts[fS]?fS:"";
+    const VOT=sl.value==="__vot";
+    document.getElementById("reqVt").classList.toggle("on",VOT); document.getElementById("reqAll").parentNode.style.display=VOT?"none":"";
+    document.getElementById("reqH").innerHTML=VOT?`<tr><th>REQ</th><th style="width:46%">Ementa</th><th>Área</th><th>Situação</th><th>Processo</th></tr>`
+      :`<tr><th>Requerimento</th><th>Processo</th><th>Protocolo</th><th style="width:44%">Ementa</th><th>Área / subárea</th><th>Situação</th></tr>`;
+    if(VOT){
+      const anos=[...new Set(vBase.map(r=>r.a))].sort(), sa=document.getElementById("reqAno"), fa=sa.value;
+      sa.innerHTML=`<option value="">Todos os anos</option>`+anos.map(a=>`<option${String(a)===fa?" selected":""}>${a}</option>`).join(""); if(fa&&!anos.includes(+fa)) sa.value="";
+      const it=vBase.filter(r=>(!sa.value||r.a===+sa.value)&&(!q||nz([r.n,r.proc,r.em,r.ar,r.sb,r.st].join(" ")).includes(q))).map(r=>Object.assign({r},pautaInfo(r.st)));
+      const sp=document.getElementById("reqPer"); sp.innerHTML=opcoesPeriodo(it,REQ.vt).map(([v,t])=>`<option value="${v}"${v===REQ.vt?" selected":""}>${esc(t)}</option>`).join("");
+      if(sp.value!==REQ.vt) { sp.value="todas"; REQ.vt="todas"; }
+      const vr=it.filter(x=>noPeriodo(x.data,REQ.vt)).sort((a,b)=>(a.data||"9999").localeCompare(b.data||"9999")||String(a.r.n).localeCompare(String(b.r.n),"pt",{numeric:true}));
+      const datas=[...new Set(vr.map(x=>x.data))];
+      document.getElementById("reqT").textContent=`Requerimentos para votação em plenário · ${fmt(vr.length)}`+(datas.length===1&&datas[0]?` — ${sessaoTxt(datas[0])}`:"");
+      document.getElementById("reqVtInfo").textContent=datas.length?`${datas.filter(Boolean).length} sessão(ões) em ordem cronológica · segue o filtro de Área do menu`:"";
+      let g=null; const cabV=x=>{ if(x.data===g) return ""; g=x.data; const n=vr.filter(o=>o.data===x.data).length; return `<tr><td colspan="5" style="background:#FFF6DF;font-weight:800;color:#6B4A00;font-size:12px">${sessaoTxt(x.data)} · ${n} ${n===1?"requerimento":"requerimentos"}</td></tr>`; };
+      document.getElementById("reqB").innerHTML=vr.length? vr.map(x=>{const r=x.r; return cabV(x)+`<tr><td class="k"><b>${esc(r.n||"REQ")}</b></td><td><div class="clamp">${esc(r.em||"")}</div></td>
+        <td><span class="b n" style="white-space:normal">${esc(r.ar||"")}</span>${r.sb?`<div class="sm">${esc(r.sb)}</div>`:""}</td><td>${pautaBadge(r.st)}</td><td class="k">${linkNum(r.proc||"–", r.sid, r.cam&&r.cam!==1?r.cam:null)}</td></tr>`;}).join("")
+        : `<tr><td colspan="5" style="text-align:center;color:#5A6B80">Nenhuma proposição pautada${REQ.vt!=="todas"?" neste período":""}.</td></tr>`;
+      document.querySelectorAll("#reqB .clamp").forEach(c=>c.onclick=()=>c.classList.toggle("open"));
+      document.getElementById("reqMore").style.display="none";
+      mostraHist(document.getElementById("reqHist"), histDaSessao("REQ",REQ.vt,vr.map(x=>x.r)), "requerimento(s)");
+    } else { document.getElementById("reqHist").hidden=true; }
+    if(!VOT){
     const rows=base.filter(r=>(!sl.value||(r.st||"Sem situação")===sl.value)&&(!q||nz([r.n,r.proc,r.em,r.ar,r.sb,r.st,r.rv].join(" ")).includes(q))).sort((a,b)=>b.a-a.a||dk(b.dt)-dk(a.dt));
     const anosR=so?[y]:[y,py].filter(a=>D.req.some(r=>r.a===a));
     document.getElementById("reqT").textContent=`Requerimentos de ${anosR.join(" e ")} · ${fmt(rows.length)}`+((q||sl.value)?" · com filtro":"");
@@ -948,12 +1134,12 @@ var render = function(){
     document.getElementById("reqB").innerHTML=rows.length? vis.map(r=>cab(r)+`<tr><td class="k">${linkNum(r.n||"REQ", r.sid, r.cam&&r.cam!==1?r.cam:null)}</td><td class="n">${esc(r.proc||"–")}</td><td class="n">${esc(r.dt||"")}</td>
       <td><div class="clamp">${esc(r.em||"")}</div></td>
       <td><span class="b n" style="white-space:normal">${esc(r.ar||"")}</span>${r.sb?`<div class="sm">${esc(r.sb)}</div>`:""}</td>
-      <td><span class="b ${stc(r.st||"")}">${esc(r.st||"–")}</span>${r.rv?`<div class="sm">Plenário: ${esc(r.rv)}</div>`:""}${r.cam&&r.cam.st?`<div class="sm" title="situação no sistema da Câmara">Câmara: ${esc(r.cam.st)}${r.cam.fs?" · "+esc(r.cam.fs):""}</div>`:""}</td></tr>`).join("")
+      <td>${ehPauta(r.st)?pautaBadge(r.st):`<span class="b ${stc(r.st||"")}">${esc(r.st||"–")}</span>`}${r.rv?`<div class="sm">Plenário: ${esc(r.rv)}</div>`:""}${r.cam&&r.cam.st?`<div class="sm" title="situação no sistema da Câmara">Câmara: ${esc(r.cam.st)}${r.cam.fs?" · "+esc(r.cam.fs):""}</div>`:""}</td></tr>`).join("")
       : `<tr><td colspan="6" style="text-align:center;color:#5A6B80">Nenhum requerimento com esses filtros.</td></tr>`;
     document.querySelectorAll("#reqB .clamp").forEach(c=>c.onclick=()=>c.classList.toggle("open"));
     document.getElementById("reqMore").style.display=rest>0?"inline-block":"none";
     document.getElementById("reqMore").textContent=`mostrar mais (${fmt(rest)} restantes${anosR.length>1?", até 100 por ano":""})`;
-  }
+  } }
   { // lista LAI
     const all=document.getElementById("laiAll").checked;
     const nz=t=>(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(), q=nz(document.getElementById("laiQ").value);
@@ -1065,10 +1251,10 @@ function aplicarCamara(Dx, cam){
   (Dx.ind || []).forEach(x => { const c = x.sid && P[x.sid]; if (c) { x.cam = c; if (c.st) x.st = c.st; if (c.fs) x.at = c.fs; } });
   (Dx.lai || []).forEach(x => { if (x.reqSid && P[x.reqSid]) x.reqCam = P[x.reqSid]; });
   (Dx.req || []).forEach(x => { if (x.sid && P[x.sid]) x.cam = P[x.sid]; });
-  const nv = cam.novos || {};
-  (nv.pl || []).forEach(x => { x.cam = P[x.sid]; Dx.pl.push(x); });
-  (nv.ind || []).forEach(x => { x.cam = P[x.sid]; (Dx.ind = Dx.ind || []).push(x); });
-  (nv.req || []).forEach(x => { x.cam = P[x.sid]; Dx.req.push(x); });
+  const nv = cam.novos || {}, tem = arr => { const s = new Set((arr || []).map(x => String(x.sid || ""))); return x => !s.has(String(x.sid)); };   // já gravados na planilha: não duplica
+  (nv.pl || []).filter(tem(Dx.pl)).forEach(x => { x.cam = P[x.sid]; Dx.pl.push(x); });
+  (nv.ind || []).filter(tem(Dx.ind)).forEach(x => { x.cam = P[x.sid]; (Dx.ind = Dx.ind || []).push(x); });
+  (nv.req || []).filter(tem(Dx.req)).forEach(x => { x.cam = P[x.sid]; Dx.req.push(x); });
 }
 
 /* ================= PLANILHA CONECTADA ================= */
@@ -1108,12 +1294,13 @@ function plStatus(){
         + `<span class="ln">Última sincronização: <b>${BK.sync ? hms(BK.sync) : "–"}</b></span>`
         + (BK.arquivo ? `<span class="ln">Planilha alterada em: ${hms(BK.arquivo.modificado)}</span>` : "")
         + `<span class="ln">Atualização automática a cada ${CFG.intervaloSeg} s${adm ? "" : " · somente consulta"}</span>`
-        + (BK.camara ? `<span class="ln">Câmara Municipal: ${BK.camara.emAndamento ? `<b>sincronizando (${BK.camara.emAndamento.percentual}%)</b>` : BK.camara.ultimaSyncOk ? "atualizado em " + hms(BK.camara.ultimaSyncOk) : "ainda não sincronizado"}</span><span class="ln">Atualização semanal: ${BK.camara.rotinaSemanal || BK.camara.homologado ? `<b>ativa</b> · toda segunda-feira, 7h · próxima: ${proxSegunda()}` : "aguardando a homologação no Apps Script"}</span>` : "")
+        + (BK.camara ? `<span class="ln">Câmara Municipal: ${BK.camara.emAndamento ? `<b>sincronizando (${BK.camara.emAndamento.percentual}%)</b>` : BK.camara.ultimaSyncOk ? "atualizado em " + hms(BK.camara.ultimaSyncOk) : "ainda não sincronizado"}</span><span class="ln">${BK.camara.gravacao && BK.camara.rotinas ? `Atualização automática: <b>ativa</b> · novas proposições a cada 30 min · situações todo dia, 6h · conferência completa aos domingos${BK.camara.ultimaGravacao ? ` · planilha atualizada em ${esc(hm(BK.camara.ultimaGravacao.em))}${BK.camara.ultimaGravacao.novos ? " (" + BK.camara.ultimaGravacao.novos + " novos)" : ""}` : ""}`
+   : `Atualização semanal: ${BK.camara.rotinaSemanal || BK.camara.homologado ? `<b>ativa</b> · toda segunda-feira, 7h · próxima: ${proxSegunda()}` : "aguardando a homologação no Apps Script"}`}</span>` : "")
         + (BK.err ? `<span class="ln" style="color:#FFD2BF">Último erro: ${esc(BK.err)}</span>` : "");
       if (adm) {
         q("gdcon").textContent = "☁ Conectar Google Drive (direto)"; q("plcon").textContent = "📊 Conectar planilha Excel";
         q("plre").hidden = true; q("plup").hidden = false; q("pldesc").hidden = true;
-        document.querySelectorAll(".plhead").forEach(b => { b.textContent = "⟳ Atualizar tudo"; b.title = "relê a planilha oficial agora e atualiza projetos, requerimentos e indicações com a Câmara Municipal"; });
+        document.querySelectorAll(".plhead").forEach(b => { b.textContent = BK.camaraAtiva ? "⟳ Atualizar tudo" : "↻ Atualizar agora"; b.title = BK.camaraAtiva ? "relê a planilha oficial agora e atualiza projetos, requerimentos e indicações com a Câmara Municipal" : "relê agora a planilha oficial (Google Planilhas)"; });
       }
       return;
     }
@@ -1220,7 +1407,7 @@ document.getElementById("pldesc").onclick = async () => {
    Usa o Google Identity Services no navegador (fluxo de token).
    Nenhum segredo fica aqui: o Client ID vem do config.js e é público por natureza;
    o client secret não é usado. Os dados lidos do Drive ficam só na memória. */
-const CFG = Object.assign({ googleClientId: "", driveFileId: "1pMTbnbaB-LcmELSbKDgn8c48IoplI8tO", intervaloSeg: 60, backendUrl: "" }, window.PAINEL_CONFIG || {});
+const CFG = Object.assign({ googleClientId: "", driveFileId: "", intervaloSeg: 60, backendUrl: "" }, window.PAINEL_CONFIG || {});
 const GSCOPE = "https://www.googleapis.com/auth/drive.readonly";
 const GAPI = "https://www.googleapis.com/drive/v3";
 const XMIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
@@ -1338,7 +1525,10 @@ function aplicarPerfil(){
   if (!EL.bfonte) { const b = document.createElement("button"); b.id = "bfonte"; b.textContent = "⇄ Trocar fonte de dados"; b.onclick = bkTrocarFonte; EL.bfonte = b; }
   if (adm) box.appendChild(EL.bfonte); else EL.bfonte.remove();
   if (!EL.bcam) { const b = document.createElement("button"); b.id = "bcam"; b.textContent = "⟳ Sincronizar Câmara Municipal"; b.onclick = bkSincronizarCamara; EL.bcam = b; }
-  if (adm) box.appendChild(EL.bcam); else EL.bcam.remove();
+  if (adm && BK.camaraAtiva) box.appendChild(EL.bcam); else EL.bcam.remove();
+  if (!EL.cad) EL.cad = criarCaixaCadastro();
+  if (adm && BK_ON) box.appendChild(EL.cad); else EL.cad.remove();
+  if (adm && BK_ON) receberDoNavegador();
   if (!EL.batu) { const b = document.createElement("button"); b.className = "print plhead2"; b.textContent = "↻ Atualizar"; b.title = "buscar no servidor os dados mais recentes"; b.onclick = bkAtualizarEquipe; EL.batu = b; }
   if (BK_ON && BK.perfil && !adm) { const pr = document.querySelector("button.print[onclick='doPrint()']"); if (pr && !EL.batu.isConnected) pr.parentNode.insertBefore(EL.batu, pr); } else EL.batu.remove();
   if (!EL.plhead) { EL.plhead = document.querySelector(".plhead"); EL.plheadPai = EL.plhead.parentNode; EL.plheadProx = EL.plhead.nextSibling; }
@@ -1348,9 +1538,11 @@ function aplicarPerfil(){
 function bkCarregar(p, aviso){
   if (!p || !p.D) return;
   SRC = "backend"; BK.arquivo = p.arquivo; BK.versao = p.arquivo && p.arquivo.versao; BK.sync = Date.now(); BK.err = "";
-  if (p.perfil && p.perfil !== BK.perfil) { BK.perfil = p.perfil; aplicarPerfil(); }
+  const ca = !!p.camaraAtiva, mudouCa = ca !== !!BK.camaraAtiva; BK.camaraAtiva = ca;
+  if (p.perfil && p.perfil !== BK.perfil) { BK.perfil = p.perfil; aplicarPerfil(); } else if (mudouCa && BK.perfil) aplicarPerfil();
   BK.camara = p.camaraStatus || null; BK.camaraGerado = p.camara ? p.camara.gerado : "";
   aplicarCamara(p.D, p.camara);
+  PT.hist = Array.isArray(p.pautaHist) ? p.pautaHist : PT.hist;
   if (p.adPainel && typeof p.adPainel === "object") { Object.keys(ADM).forEach(k => delete ADM[k]); Object.assign(ADM, p.adPainel); }
   if (p.normaPainel && typeof p.normaPainel === "object") { Object.keys(NMP).forEach(k => delete NMP[k]); Object.assign(NMP, p.normaPainel); }
   applyData({ D: p.D });
@@ -1392,6 +1584,55 @@ async function bkSair(){
   try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch(e) {}
   location.reload();
 }
+/* ================= CADASTRO AUTOMÁTICO (administradora) =================
+   Digite o nº do processo (22700/2026) ou o ID (462612): o servidor consulta a Câmara e grava na planilha oficial.
+   Se o Google não conseguir acessar a Câmara, use o atalho "Cadastrar pelo navegador": ele roda no site da Câmara,
+   lê os dados oficiais pelo seu navegador e os entrega aqui (pelo endereço, sem passar por outro servidor). */
+function criarCaixaCadastro(){
+  const d = document.createElement("details"); d.id = "cadbox"; d.className = "cadbox";
+  const url = location.origin + location.pathname;
+  const atalho = "javascript:(async()=>{const P=" + JSON.stringify(url) + ";if(!/camarasempapel\\.camarasjc\\.sp\\.gov\\.br$/.test(location.hostname)){alert('Abra primeiro o site camarasempapel.camarasjc.sp.gov.br e clique de novo neste atalho.');return}" +
+    "const t=prompt('Processos (ex.: 22700/2026) ou IDs (ex.: 462612), separados por vírgula:');if(!t)return;const A=new Date().getFullYear(),out=[],err=[];" +
+    "for(const x of t.split(/[\\s,;]+/).filter(Boolean)){const m=x.replace(/^id/i,'').match(/^(\\d+)(?:\\/(\\d{4}))?$/);if(!m){err.push(x);continue}" +
+    "const q=!m[2]&&m[1].length>=6?'proposicaoID='+m[1]:'processo='+m[1]+'&ano='+(m[2]||A);" +
+    "try{const r=await fetch('/api/publico/proposicao/?'+q,{headers:{Accept:'application/json'}});const j=await r.json();const L=(j.Data||[]);L.forEach(d=>out.push(d));if(!L.length)err.push(x)}catch(e){err.push(x)}}" +
+    "if(!out.length){alert('Nada encontrado na Câmara: '+err.join(', '));return}" +
+    "window.open(P+'#cadastro='+btoa(unescape(encodeURIComponent(JSON.stringify(out)))),'_blank');if(err.length)alert('Não encontrados: '+err.join(', '))})();";
+  d.innerHTML = `<summary>➕ Cadastrar documento</summary>
+    <div class="sm" style="margin:6px 0">Nº do processo (ex.: 22700/2026) ou ID oficial (ex.: 462612). Vários: separe por vírgula.</div>
+    <textarea id="cadIn" rows="2" placeholder="22700/2026, 462621"></textarea>
+    <button id="cadGo" type="button">Cadastrar documento</button>
+    <div id="cadMsg" class="sm" style="margin-top:6px;white-space:pre-line"></div>
+    <div class="sm" style="margin-top:8px">Se o Google não acessar a Câmara: arraste para a barra de favoritos o atalho
+      <a id="cadAtalho" class="cadlk" title="arraste para a barra de favoritos">📌 Cadastrar pelo navegador</a>, abra o site da Câmara e clique nele.</div>`;
+  d.querySelector("#cadAtalho").setAttribute("href", atalho);
+  d.querySelector("#cadAtalho").onclick = e => { e.preventDefault(); toast("Arraste este atalho para a barra de favoritos e use-o no site da Câmara (camarasempapel.camarasjc.sp.gov.br)."); };
+  d.querySelector("#cadGo").onclick = async () => {
+    const t = d.querySelector("#cadIn").value.trim(), m = d.querySelector("#cadMsg"); if (!t) { m.textContent = "Digite o nº do processo ou o ID."; return; }
+    const b = d.querySelector("#cadGo"); b.disabled = true; b.textContent = "⏳ Consultando a Câmara…"; m.textContent = "";
+    try { const r = await bkCall("cadastrarDocumentos", { entrada: t }); bkCarregar(r, false); mostrarCadastro(r.cadastro, m);
+          d.querySelector("#cadIn").value = (r.cadastro && r.cadastro.itens || []).filter(x => !x.ok).map(x => x.entrada).filter(Boolean).join(", "); }
+    catch (e) { if (!e.tratado) m.textContent = "✗ " + e.message; }
+    finally { b.disabled = false; b.textContent = "Cadastrar documento"; }
+  };
+  return d;
+}
+function mostrarCadastro(c, el){
+  if (!c) return; const txt = c.resumo + "\n" + (c.itens || []).map(x => (x.ok ? "✓ " : "✗ ") + (x.doc || x.entrada) + ": " + x.msg).join("\n");
+  if (el) el.textContent = txt; toast(c.resumo + (c.itens && c.itens.some(x => !x.ok) ? " — veja os detalhes em PLANILHA › Cadastrar documento" : ""));
+  if (c.itens && c.itens.some(x => /não acessível|inacessível/i.test(x.msg))) toast("O Google não acessou a Câmara. Use o atalho 'Cadastrar pelo navegador'.");
+}
+let CAD_RECEBIDO = false;
+async function receberDoNavegador(){
+  const h = location.hash; if (CAD_RECEBIDO || !h.startsWith("#cadastro=")) return; CAD_RECEBIDO = true;
+  let itens = []; try { itens = JSON.parse(decodeURIComponent(escape(atob(h.slice(10))))); } catch (e) { toast("Dados do navegador ilegíveis."); }
+  history.replaceState(null, "", location.pathname + location.search);
+  if (!Array.isArray(itens) || !itens.length) return;
+  const lista = itens.slice(0, 30).map(x => `${x.sigla || "?"} ${x.numero || "?"}/${x.ano || "?"} (ID ${x.id})`).join("\n");
+  if (!confirm("Cadastrar na planilha oficial os documentos trazidos do site da Câmara?\n\n" + lista)) return;
+  try { const r = await bkCall("cadastrarDados", { itens }); bkCarregar(r, false); const det = document.querySelector("#cadMsg"); if (EL.cad) EL.cad.open = true; mostrarCadastro(r.cadastro, det); }
+  catch (e) { if (!e.tratado) toast("Não foi possível cadastrar: " + e.message); }
+}
 async function bkSincronizarCamara(){
   if (!confirm("Atualizar agora os requerimentos, indicações e projetos com a Câmara Municipal? A consulta roda no servidor e pode levar alguns minutos.")) return;
   try { const r = await bkCall("sincronizarCamara"); toast(r.mensagem); } catch(e) { if (!e.tratado) toast("Não foi possível iniciar: " + e.message); }
@@ -1403,6 +1644,13 @@ function proxSegunda(){
 }
 async function bkAtualizarTudo(){
   if (BK.perfil !== "Administradora") return bkAtualizarEquipe();
+  if (!BK.camaraAtiva) {                            // cadastro manual: só força a nova leitura da planilha
+    document.querySelectorAll(".plhead").forEach(b => { b.disabled = true; b.textContent = "↻ Atualizando…"; });
+    try { const r = await bkCall("recarregar"); bkCarregar(r, false); toast(`Planilha relida agora: ${r.contagem ? r.contagem.req + " requerimentos, " + (r.contagem.ind || 0) + " indicações, " + r.contagem.pl + " proposituras" : "ok"}.`); }
+    catch(e) { if (!e.tratado) toast("Não foi possível atualizar: " + e.message); }
+    finally { document.querySelectorAll(".plhead").forEach(b => b.disabled = false); plStatus(); }
+    return;
+  }
   document.querySelectorAll(".plhead").forEach(b => { b.disabled = true; b.textContent = "⟳ Atualizando…"; });
   try { const r = await bkCall("atualizarTudo"); bkCarregar(r, false);
         toast(`Planilha relida: ${r.contagem ? r.contagem.req + " requerimentos, " + r.contagem.pl + " projetos" : "ok"}. Câmara: ${r.camaraMsg || "sem resposta"}`); }
@@ -1410,7 +1658,7 @@ async function bkAtualizarTudo(){
   finally { document.querySelectorAll(".plhead").forEach(b => b.disabled = false); plStatus(); }
 }
 async function bkAtualizarEquipe(){
-  try { bkCarregar(await bkCall("dados"), false); toast("Dados atualizados. A atualização com a Câmara roda toda segunda-feira, 7h."); }
+  try { bkCarregar(await bkCall("dados"), false); toast(BK.camaraAtiva ? "Dados atualizados. A atualização com a Câmara roda toda segunda-feira, 7h." : "Dados atualizados com a última versão da planilha."); }
   catch(e) { if (!e.tratado) toast("Não foi possível atualizar: " + e.message); }
 }
 async function bkRecarregar(){
@@ -1469,6 +1717,12 @@ document.getElementById("indCsv").onclick=()=>{
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"})); a.download="indicacoes.csv"; a.click(); };
 document.getElementById("plQ").oninput=()=>render();
 document.getElementById("plS").onchange=()=>render();
+document.getElementById("plPer").onchange=e=>{ PLV.vt=e.target.value; render(); };
+document.getElementById("reqPer").onchange=e=>{ REQ.vt=e.target.value; render(); };
+document.getElementById("reqAno").onchange=()=>render();
+document.getElementById("ptAnt").onclick=()=>{ PT.sem=somaDias(PT.sem||segundaDe(hojeSP()),-7); renderPauta(); };
+document.getElementById("ptProx").onclick=()=>{ PT.sem=somaDias(PT.sem||segundaDe(hojeSP()),7); renderPauta(); };
+document.getElementById("ptHoje").onclick=()=>{ PT.sem=null; renderPauta(); };
 document.getElementById("laiAll").onchange=()=>render();
 document.getElementById("laiQ").oninput=()=>render();
 document.querySelectorAll("#p3tabs button").forEach(b=>b.onclick=()=>{
