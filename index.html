@@ -334,13 +334,59 @@
     .page.list{display:none!important} dialog{display:none!important} body.printlist .page{display:none!important} body.printlist .page.on{display:block!important}
     .tblwrap{max-height:none;overflow:visible} .clamp{-webkit-line-clamp:unset}
     body{background:#fff} .card{box-shadow:none;border:1px solid var(--line)}
-    /* imprimir só uma lista (ex.: projetos aprovados) */
-    body.prtcard .page:not(.on), body.prtcard .top, body.prtcard .grid>.card:not(.prtalvo){display:none!important}
-    body.prtcard .prtalvo{grid-column:1/-1!important;border:0;padding:0}
-    body.prtcard .prtalvo input, body.prtcard .prtalvo select, body.prtcard .prtalvo label, body.prtcard .prtalvo .adx, body.prtcard .prtalvo .vtc, body.prtcard .prtalvo .sub{display:none!important}
-    body.prtcard .prtcab{display:block!important;font-size:11px;color:#333;margin:0 0 8px} body.prtcard .prtalvo h3{font-size:16px}
-    body.prtcard #p3tabs, body.prtcard .prtalvo td .sm:has(a.lkn){display:none!important}
-    body.prtcard .prtalvo table{font-size:10.5px} body.prtcard .prtalvo tr{break-inside:avoid} body.prtcard .prtalvo a{color:#000;text-decoration:none}}
+    /* ===== RELATÓRIOS IMPRESSOS (Projetos, Requerimentos, Indicações, LAI) — só na impressão/PDF ===== */
+    body.prtcard, body.prtcard *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body.prtcard{background:#fff!important}
+    body.prtcard .page:not(.on), body.prtcard .top, body.prtcard .note, body.prtcard aside, body.prtcard .mnav, body.prtcard #p3tabs, body.prtcard .grid>.card:not(.prtalvo), body.prtcard #toast{display:none!important}
+    body.prtcard main{padding:0!important;margin:0!important;max-width:none!important}
+    body.prtcard .grid{display:block!important;gap:0!important}
+    body.prtcard .prtalvo{display:block!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;width:100%!important;background:#fff!important;font-family:Arial,Helvetica,sans-serif!important;color:#14202E}
+    body.prtcard .prtalvo>div:first-child, body.prtcard .prtalvo .vtc, body.prtcard .prtalvo .hst, body.prtcard .prtalvo .prtcab, body.prtcard .prtalvo button, body.prtcard .prtalvo [id$="More"]{display:none!important}
+    body.prtcard .prthdr{display:block!important;margin:0 0 5mm}
+    /* tabela: largura total, colunas fixas, texto que quebra entre palavras */
+    body.prtcard .prtalvo table.ap{display:table!important;width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;margin:0!important;font:10pt/1.3 Arial,Helvetica,sans-serif!important;color:#14202E}
+    body.prtcard .prtalvo table.ap thead{display:table-header-group!important}
+    body.prtcard .prtalvo table.ap tbody{display:table-row-group!important}
+    body.prtcard .prtalvo table.ap tr{display:table-row!important;break-inside:avoid!important;page-break-inside:avoid!important;border:0!important;margin:0!important;padding:0!important;background:none!important}
+    body.prtcard .prtalvo table.ap th, body.prtcard .prtalvo table.ap td{display:table-cell!important;width:auto;min-width:0!important;max-width:none!important;white-space:normal!important;overflow-wrap:break-word;word-break:normal;hyphens:manual;box-sizing:border-box}
+    body.prtcard .prtalvo table.ap th{background:#0E2A47!important;color:#fff!important;font:700 10pt/1.25 Arial,Helvetica,sans-serif!important;text-align:center!important;vertical-align:middle;padding:2.2mm 1.6mm!important;border:0.6pt solid #0E2A47!important;text-transform:none;letter-spacing:0}
+    body.prtcard .prtalvo table.ap td{font:10pt/1.3 Arial,Helvetica,sans-serif!important;text-align:left!important;vertical-align:middle!important;padding:2mm 2mm!important;border:0.6pt solid #C9D2DC!important;background:#fff!important;color:#14202E!important}
+    body.prtcard .prtalvo table.ap td::before{display:none!important;content:none!important}
+    body.prtcard .prtalvo table.ap td:first-child{font-weight:700!important}
+    body.prtcard .prtalvo table.ap td[colspan]{background:#EEF3F8!important;color:#0E2A47!important;font-weight:700!important;padding:1.6mm 2mm!important}
+    body.prtcard .prtalvo .clamp{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important;max-height:none!important;line-height:1.3!important;text-align:left!important;cursor:auto}
+    body.prtcard .prtalvo a{color:#14202E!important;text-decoration:none!important}
+    body.prtcard .prtalvo td .b, body.prtcard .prtalvo td .lei, body.prtcard .prtalvo td .tram, body.prtcard .prtalvo td .pauta{all:unset;font:inherit;font-weight:700;color:#14202E}
+    body.prtcard .prtalvo td .sm{font-size:8.5pt!important;color:#4A5A6C!important;margin-top:1mm}
+    body.prtcard .prtalvo .nprt, body.prtcard .prtalvo td .sm:has(a), body.prtcard .prtalvo td .sm[title], body.prtcard .prtalvo .adx, body.prtcard .prtalvo .adf, body.prtcard .prtalvo [data-edc]>.sm{display:none!important}
+    /* larguras das colunas por relatório */
+    body.prtcard .prtalvo[data-rel="pl"] table.ap th:nth-child(1){width:11%!important} body.prtcard .prtalvo[data-rel="pl"] table.ap th:nth-child(2){width:10%!important} body.prtcard .prtalvo[data-rel="pl"] table.ap th:nth-child(3){width:12%!important}
+    body.prtcard .prtalvo[data-rel="pl"] table.ap th:nth-child(4){width:41%!important} body.prtcard .prtalvo[data-rel="pl"] table.ap th:nth-child(5){width:17%!important} body.prtcard .prtalvo[data-rel="pl"] table.ap th:nth-child(6){width:9%!important}
+    body.prtcard .prtalvo[data-rel="req"] table.ap th:nth-child(1){width:12%!important} body.prtcard .prtalvo[data-rel="req"] table.ap th:nth-child(2){width:10%!important} body.prtcard .prtalvo[data-rel="req"] table.ap th:nth-child(3){width:10%!important}
+    body.prtcard .prtalvo[data-rel="req"] table.ap th:nth-child(4){width:40%!important} body.prtcard .prtalvo[data-rel="req"] table.ap th:nth-child(5){width:14%!important} body.prtcard .prtalvo[data-rel="req"] table.ap th:nth-child(6){width:14%!important}
+    body.prtcard .prtalvo[data-rel="reqv"] table.ap th:nth-child(1){width:11%!important} body.prtcard .prtalvo[data-rel="reqv"] table.ap th:nth-child(2){width:46%!important} body.prtcard .prtalvo[data-rel="reqv"] table.ap th:nth-child(3){width:13%!important}
+    body.prtcard .prtalvo[data-rel="reqv"] table.ap th:nth-child(4){width:18%!important} body.prtcard .prtalvo[data-rel="reqv"] table.ap th:nth-child(5){width:12%!important}
+    body.prtcard .prtalvo[data-rel="ind"] table.ap th:nth-child(1){width:11%!important} body.prtcard .prtalvo[data-rel="ind"] table.ap th:nth-child(2){width:10%!important} body.prtcard .prtalvo[data-rel="ind"] table.ap th:nth-child(3){width:10%!important}
+    body.prtcard .prtalvo[data-rel="ind"] table.ap th:nth-child(4){width:44%!important} body.prtcard .prtalvo[data-rel="ind"] table.ap th:nth-child(5){width:14%!important} body.prtcard .prtalvo[data-rel="ind"] table.ap th:nth-child(6){width:11%!important}
+    body.prtcard .prtalvo[data-rel="lai"] table.ap th:nth-child(1){width:13%!important} body.prtcard .prtalvo[data-rel="lai"] table.ap th:nth-child(2){width:9%!important} body.prtcard .prtalvo[data-rel="lai"] table.ap th:nth-child(3){width:30%!important}
+    body.prtcard .prtalvo[data-rel="lai"] table.ap th:nth-child(4){width:11%!important} body.prtcard .prtalvo[data-rel="lai"] table.ap th:nth-child(5){width:29%!important} body.prtcard .prtalvo[data-rel="lai"] table.ap th:nth-child(6){width:8%!important}
+    /* situação em amarelo suave; adiamentos centralizados e em negrito */
+    body.prtcard .prtalvo[data-rel="pl"] table.ap td:nth-child(5):not([colspan]), body.prtcard .prtalvo[data-rel="req"] table.ap td:nth-child(6), body.prtcard .prtalvo[data-rel="reqv"] table.ap td:nth-child(4), body.prtcard .prtalvo[data-rel="ind"] table.ap td:nth-child(6), body.prtcard .prtalvo[data-rel="lai"] table.ap td:nth-child(4){background:#FFF6D6!important;font-weight:700!important}
+    body.prtcard .prtalvo[data-rel="pl"] table.ap td:nth-child(6){text-align:center!important;font-weight:700!important;font-size:11pt!important}
+    body.prtcard .prtalvo[data-rel="pl"] table.ap td:nth-child(6) span{color:#9A6B00!important}
+    body.prtcard .prtalvo[data-rel="pl"] table.ap td:nth-child(2), body.prtcard .prtalvo[data-rel="pl"] table.ap td:nth-child(3), body.prtcard .prtalvo[data-rel="req"] table.ap td:nth-child(2), body.prtcard .prtalvo[data-rel="req"] table.ap td:nth-child(3),
+    body.prtcard .prtalvo[data-rel="ind"] table.ap td:nth-child(2), body.prtcard .prtalvo[data-rel="ind"] table.ap td:nth-child(3), body.prtcard .prtalvo[data-rel="lai"] table.ap td:nth-child(2), body.prtcard .prtalvo[data-rel="reqv"] table.ap td:nth-child(5){text-align:center!important}
+  }
+  /* cabeçalho institucional do relatório (aparece só no papel) */
+  .prthdr{display:none}
+  .prthdr .ph-top{display:flex;justify-content:space-between;align-items:center}
+  .prthdr .ph-brand{border-left:1.6mm solid #D4A017;padding-left:3.5mm;line-height:1.05}
+  .prthdr .ph-k{display:block;font:800 10pt Arial,Helvetica,sans-serif;letter-spacing:.06em;color:#0E2A47}
+  .prthdr .ph-n{display:block;font:400 19pt "Archivo Black",Arial,Helvetica,sans-serif;color:#0E2A47;letter-spacing:.01em}
+  .prthdr .ph-d{font:11pt Arial,Helvetica,sans-serif;color:#14202E}
+  .prthdr .ph-t{font:700 21pt Arial,Helvetica,sans-serif;color:#0E2A47;margin:4.5mm 0 1.2mm}
+  .prthdr .ph-s{font:9.5pt Arial,Helvetica,sans-serif;color:#4A5A6C;margin:0 0 2.5mm}
+  .prthdr .ph-r{height:0;border-top:0.9mm solid #D4A017}
   .prtcab{display:none}
 </style>
 <script>/* SheetJS 0.18.5 (Apache-2.0) */
@@ -579,7 +625,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <input type="search" id="reqQ" placeholder="Buscar número, processo, ementa, área…" style="padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px;min-width:250px">
           <select id="reqSt" style="padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px;background:#fff;max-width:220px"></select>
-          <label class="sub" style="display:flex;gap:6px;align-items:center;cursor:pointer;margin:0"><input type="checkbox" id="reqAll"> só o ano selecionado</label></div></div>
+          <label class="sub" style="display:flex;gap:6px;align-items:center;cursor:pointer;margin:0"><input type="checkbox" id="reqAll"> só o ano selecionado</label><button type="button" class="print prtbtn" data-card="reqL" title="imprime ou salva em PDF só esta lista, com os filtros escolhidos">🖨 Imprimir lista</button></div></div>
         <div class="vtc" id="reqVt"><select id="reqPer" aria-label="Data da votação"></select><select id="reqAno" aria-label="Ano do requerimento"></select><span class="sub" id="reqVtInfo"></span></div>
         <table class="ap"><thead id="reqH"><tr><th>Requerimento</th><th>Processo</th><th>Protocolo</th><th style="width:44%">Ementa</th><th>Área / subárea</th><th>Situação</th></tr></thead><tbody id="reqB"></tbody></table>
         <div class="hst" id="reqHist" hidden></div>
@@ -607,7 +653,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       <div class="card s6 x" data-g="lai"><h3>Tempo até a resposta</h3><div class="sub">pedidos respondidos · prazo legal de 20 dias, prorrogável por mais 10</div><div class="ch"><canvas id="cLAIt"></canvas></div></div>
       <div class="card s12 x" data-g="lai" id="laiL"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div><h3 id="laiT">Pedidos de Acesso à Informação</h3><div class="sub">clique na ementa ou na resposta para ler o texto inteiro</div></div>
         <div style="display:flex;gap:12px;align-items:center"><input type="search" id="laiQ" placeholder="Buscar processo, assunto, resposta…" style="padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px;min-width:240px">
-        <label class="sub" style="display:flex;gap:6px;align-items:center;cursor:pointer;margin:0"><input type="checkbox" id="laiAll"> todos os anos</label></div></div>
+        <label class="sub" style="display:flex;gap:6px;align-items:center;cursor:pointer;margin:0"><input type="checkbox" id="laiAll"> todos os anos</label><button type="button" class="print prtbtn" data-card="laiL" title="imprime ou salva em PDF só esta lista, com os filtros escolhidos">🖨 Imprimir lista</button></div></div>
         <table class="ap"><thead><tr><th>Processo</th><th>Abertura</th><th style="width:30%">Ementa</th><th>Resultado</th><th style="width:34%">Resumo da resposta</th><th>Resposta</th></tr></thead><tbody id="laiB"></tbody></table></div>
       <div class="card s4 x ofg" data-g="of"><h3>Ofícios por destinatário</h3><div class="sub">ano atual × anterior · enviados</div><div class="ch"><canvas id="cOfg"></canvas></div></div>
       <div class="card s4 x ofs" data-g="of"><h3>Status dos ofícios</h3><div class="sub">ano selecionado · todos os registrados</div><div class="ch"><canvas id="cOfs"></canvas></div></div>
@@ -639,7 +685,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           <input type="search" id="indQ" placeholder="Buscar número, processo, rua, bairro…" style="padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px;min-width:250px">
           <select id="indTm" style="padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px;background:#fff;max-width:220px"></select>
           <select id="indBr" style="padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px;background:#fff;max-width:200px"></select>
-          <label class="sub" style="display:flex;gap:6px;align-items:center;cursor:pointer;margin:0"><input type="checkbox" id="indAll"> todos os anos</label>
+          <label class="sub" style="display:flex;gap:6px;align-items:center;cursor:pointer;margin:0"><input type="checkbox" id="indAll"> todos os anos</label><button type="button" class="print prtbtn" data-card="indL" title="imprime ou salva em PDF só esta lista, com os filtros escolhidos">🖨 Imprimir lista</button>
           <button class="btn o" id="indCsv" style="all:unset;cursor:pointer;font-size:12px;font-weight:700;color:#fff;background:var(--orange);padding:8px 12px;border-radius:10px">Baixar CSV</button></div></div>
         <table class="ap"><thead><tr><th>Indicação</th><th>Processo</th><th>Protocolo</th><th style="width:52%">Ementa</th><th>Tema / bairro</th><th>Situação</th></tr></thead><tbody id="indB"></tbody></table>
         <div style="text-align:center;margin-top:12px"><button id="indMore" style="all:unset;cursor:pointer;font-size:12px;font-weight:700;color:#fff;background:var(--navy);padding:8px 14px;border-radius:10px">mostrar mais</button></div></div>
@@ -1165,7 +1211,7 @@ var render = function(){
     const bd=t=>t?`<span class="b ${bc(t)}">${esc(t)}</span>`:"";
     const rows=D.lai.filter(l=>(all||l.a===y)&&(!q||nz([l.proc,l.em,l.rr,l.rs].join(" ")).includes(q))).sort((a,b)=>dk(b.dt)-dk(a.dt));
     document.getElementById("laiT").textContent=`Pedidos de Acesso à Informação ${all?"(todos os anos)":"de "+y} · ${rows.length}`;
-    document.getElementById("laiB").innerHTML=rows.length? rows.map(l=>`<tr><td class="k">${esc(l.proc)}${l.tp&&l.tp!=="LAI"?`<div class="sm">${esc(l.tp)}</div>`:""}<div class="sm">Processo digital indisponível (sistema da Prefeitura)</div>${l.req?`<div class="sm" style="margin-top:4px">REQ de origem:</div>${linkNum(l.req, l.reqSid, l.reqCam)}`:""}</td><td class="n">${esc(l.dt)}</td>
+    document.getElementById("laiB").innerHTML=rows.length? rows.map(l=>`<tr><td class="k">${esc(l.proc)}${l.tp&&l.tp!=="LAI"?`<div class="sm">${esc(l.tp)}</div>`:""}<div class="sm nprt">Processo digital indisponível (sistema da Prefeitura)</div>${l.req?`<div class="sm" style="margin-top:4px">REQ de origem:</div>${linkNum(l.req, l.reqSid, l.reqCam)}`:""}</td><td class="n">${esc(l.dt)}</td>
       <td>${l.em?`<div class="clamp">${esc(l.em)}</div>`:`<span class="sm">ementa não informada</span>`}</td>
       <td>${bd(l.rs)}<br>${bd(l.pz)}</td>
       <td>${l.rr?`<div class="clamp">${esc(l.rr)}</div>`:`<span class="sm">${/^Em dilig/.test(l.rs)?"aguardando resposta":"resumo não disponível"}</span>`}</td>
@@ -1724,22 +1770,47 @@ function doPrint(){
   window.print();
 }
 document.getElementById("aprovAll").onchange=()=>render();
-/* imprime só a lista de projetos, com o filtro escolhido (ex.: "Só aprovados") */
+/* ================= RELATÓRIOS IMPRESSOS =================
+   Imprime/salva em PDF só a lista escolhida (A4 paisagem, margens de 10 mm), com cabeçalho do gabinete,
+   colunas proporcionais, ementa integral, cabeçalho da tabela repetido, uma proposição por página sem cortes,
+   numeração das páginas e data de emissão. A tela não muda. */
+const REL = {
+  aprov: { rel: "pl",  titulo: () => ({ apr: "Projetos aprovados", all: "Projetos — todas as situações", tram: "Projetos em tramitação", vot: "Projetos para votação em plenário", rej: "Projetos rejeitados nas Comissões", arq: "Projetos retirados / arquivados" })[document.getElementById("plS").value] || "Projetos",
+           filtros: () => [document.getElementById("aprovAll").checked ? "todos os anos" : "apresentados em " + S.year, document.getElementById("plS").value === "vot" ? selTxt("plPer") : "", busca("plQ")], h3: "aprovT" },
+  reqL:  { rel: () => document.getElementById("reqSt").value === "__vot" ? "reqv" : "req", titulo: () => document.getElementById("reqSt").value === "__vot" ? "Requerimentos para votação em plenário" : "Requerimentos",
+           filtros: () => [document.getElementById("reqSt").value === "__vot" ? selTxt("reqPer") + (document.getElementById("reqAno").value ? " · requerimentos de " + document.getElementById("reqAno").value : "") : (document.getElementById("reqSt").value ? "situação: " + document.getElementById("reqSt").value : "todas as situações"), areasTxt(), busca("reqQ")], h3: "reqT", lim: REQ, nome: "requerimentos" },
+  indL:  { rel: "ind", titulo: () => "Indicações", filtros: () => [selTxt("indTm", "Tema"), selTxt("indBr", "Bairro"), document.getElementById("indAll").checked ? "todos os anos" : "ano " + S.year, busca("indQ")], h3: "indT", lim: IND, nome: "indicações" },
+  laiL:  { rel: "lai", titulo: () => "Pedidos de Acesso à Informação (LAI)", filtros: () => [document.getElementById("laiAll").checked ? "todos os anos" : "ano " + S.year, busca("laiQ")], h3: "laiT", nome: "pedidos" }
+};
+function selTxt(id, rot){ const e = document.getElementById(id); if (!e || !e.value) return ""; const t = e.options[e.selectedIndex].text.replace(/\s*\(\d+\)$/, ""); return rot ? rot.toLowerCase() + ": " + t.replace(new RegExp("^" + rot + ":\\s*", "i"), "") : t; }
+const busca = id => { const v = document.getElementById(id) && document.getElementById(id).value.trim(); return v ? "busca: “" + v + "”" : ""; };
+const areasTxt = () => S.areas.size >= AREAS.length ? "" : "áreas: " + [...S.areas].join(", ");
 function imprimirLista(idCard, aoTerminar){
-  const card = document.getElementById(idCard), cab = card.querySelector(".prtcab"), sl = document.getElementById("plS");
-  const filtro = [sl.options[sl.selectedIndex].text, document.getElementById("aprovAll").checked ? "todos os anos" : "ano " + document.getElementById("pillY").textContent.replace(/\D/g, ""), document.getElementById("plQ").value ? "busca: " + document.getElementById("plQ").value : ""].filter(Boolean).join(" · ");
-  if (cab) cab.textContent = "Gabinete do Vereador Carlos Abranches · " + filtro + " · impresso em " + new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+  const cfg = REL[idCard], card = document.getElementById(idCard); if (!cfg || !card) return;
+  const limAntes = cfg.lim ? cfg.lim.lim : null; if (cfg.lim) { cfg.lim.lim = 1e9; render(); }   // no papel saem TODAS as linhas do filtro
+  card.dataset.rel = typeof cfg.rel === "function" ? cfg.rel() : cfg.rel;
+  const agora = new Date(), dia = agora.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }), hora = agora.toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
+  const h3 = (document.getElementById(cfg.h3).textContent || ""), resumo0 = h3.includes("·") ? h3.slice(h3.indexOf("·") + 1).trim() : "", resumo = cfg.nome && /^[\d.]+$/.test(resumo0) ? resumo0 + " " + (resumo0 === "1" ? cfg.nome.replace(/ões$/, "ão").replace(/s$/, "") : cfg.nome) : resumo0;
+  let hdr = card.querySelector(".prthdr"); if (!hdr) { hdr = document.createElement("div"); hdr.className = "prthdr"; card.insertBefore(hdr, card.querySelector("table.ap") || card.firstChild); }
+  hdr.innerHTML = `<div class="ph-top"><div class="ph-brand"><span class="ph-k">GABINETE DO VEREADOR</span><span class="ph-n">CARLOS ABRANCHES</span></div><div class="ph-d">São José dos Campos, ${dia}.</div></div>
+    <div class="ph-t">${esc(cfg.titulo())}</div><div class="ph-s">${esc([resumo].concat(cfg.filtros()).filter(Boolean).join(" · "))} · emitido em ${dia} às ${hora}</div><div class="ph-r"></div>`;
+  const pg = document.createElement("style"); pg.id = "prtPagina";                  // página A4 paisagem só para o relatório
+  pg.textContent = `@page{size:A4 landscape;margin:10mm 10mm 11mm 10mm;
+    @bottom-left{content:"Gabinete do Vereador Carlos Abranches · emitido em ${dia} às ${hora}";font:8pt Arial,Helvetica,sans-serif;color:#5A6B80}
+    @bottom-right{content:"Página " counter(page) " de " counter(pages);font:8pt Arial,Helvetica,sans-serif;color:#5A6B80}}`;
+  document.head.appendChild(pg);
   document.body.classList.add("prtcard"); card.classList.add("prtalvo");
   /* desfaz só quando a impressão realmente terminou (alguns celulares não pausam a página durante a impressão) */
   let feito = false; const mq = window.matchMedia ? matchMedia("print") : null, t0 = Date.now();
-  const fim = () => { if (feito) return; feito = true; document.body.classList.remove("prtcard"); card.classList.remove("prtalvo");
+  const fim = () => { if (feito) return; feito = true; document.body.classList.remove("prtcard"); card.classList.remove("prtalvo"); pg.remove();
     window.removeEventListener("afterprint", fim); ["pointerdown", "keydown"].forEach(ev => window.removeEventListener(ev, toque, true)); if (mq && mq.removeEventListener) mq.removeEventListener("change", mudou);
-    if (aoTerminar) aoTerminar(); };
+    if (cfg.lim) { cfg.lim.lim = limAntes; render(); } if (aoTerminar) aoTerminar(); };
   const mudou = e => { if (!e.matches) fim(); }, toque = () => { if (Date.now() - t0 > 800) fim(); };
   window.addEventListener("afterprint", fim); if (mq && mq.addEventListener) mq.addEventListener("change", mudou);
   ["pointerdown", "keydown"].forEach(ev => window.addEventListener(ev, toque, true));
   window.print();
 }
+document.querySelectorAll(".prtbtn").forEach(b => b.onclick = () => imprimirLista(b.dataset.card));
 /* menu "Imprimir…": imprime a opção escolhida (mesmos filtros de ano e busca) e depois volta ao filtro da tela */
 document.getElementById("aprovPrint").onchange=e=>{
   const v = e.target.value; e.target.value = ""; if (!v) return;
