@@ -689,9 +689,15 @@ function delta(el, cur, prev){
 const SIT_G = [["Respondido / aprovado",["Resposta Recebida","Aprovado"],C.sky],
   ["Em andamento",["Encaminhado à Prefeitura","Aguardando Resposta","Em tramitação","Ofício enviado ao órgão competente"],C.gold],
   ["Arquivado / rejeitado",["Arquivado"],C.cur],["Retirado / outros",["Retirada da Propositura","Lei de Acesso à Informação","Sem registro"],C.grey]];
-const PL_G = [["Aprovados (leis e decretos)",s=>s.startsWith("Aprovado"),C.sky],
-  ["Em tramitação",s=>["Em discussão e votação","Aguardando parecer do relator","Aguardando inclusão em pauta"].includes(s)||ehPauta(s),C.gold],
-  ["Rejeitados nas Comissões",s=>s==="Rejeitado nas Comissões",C.cur],["Retirados / arquivados",s=>/Retirado|Arquivado/.test(s),C.grey]];
+/* Situação dos projetos, lida do texto da planilha (sem depender de maiúsculas, acentos ou complementos):
+   começa com "Aprovado" → aprovado; contém "Rejeitado" → rejeitado; "Retirado/Arquivado/Prejudicado" → retirado/arquivado;
+   qualquer outra situação preenchida ("Aguardando inclusão em pauta para votação", "Aguardando parecer…", "Em discussão…",
+   "ADIADO", "VOTAÇÃO EM PLENÁRIO…") → em tramitação. */
+const grpPL = st => { const t = String(st == null ? "" : st).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/\s+/g, " ").trim();
+  if (!t) return -1; if (/^APROVAD/.test(t)) return 0; if (/REJEITAD/.test(t)) return 2; if (/RETIRAD|ARQUIVAD|PREJUDICAD/.test(t)) return 3; return 1; };
+const PL_G = [["Aprovados (leis e decretos)",s=>grpPL(s)===0,C.sky],
+  ["Em tramitação",s=>grpPL(s)===1,C.gold],
+  ["Rejeitados nas Comissões",s=>grpPL(s)===2,C.cur],["Retirados / arquivados",s=>grpPL(s)===3,C.grey]];
 const LAI_G = [["Deferido (respondido)",C.sky],["Em diligência (aguardando)",C.gold],["Indeferido",C.cur],["Arquivado por desinteresse do requerente",C.grey]];
 const OFOK = o => o.st!=="Cancelado" && o.st!=="Não enviado";
 
@@ -904,7 +910,7 @@ function renderResumo(){
   tabs.querySelectorAll("button").forEach(b => b.onclick = () => { RS.per = b.dataset.per; renderResumo(); });
   const noP = x => RS.per === "todos" || x.a === +RS.per, porAno = (arr, f) => anos.map(a => `${a}: ${fmt(arr.filter(x => x.a === a && (!f || f(x))).length)}`).join(" · ");
   const lai = x => x.tp === "LAI", TIPOS = [["PL","PL"],["PLC","PLC"],["PDL","PDL"],["PR","PR"],["PELO","PELO"]];
-  const pl = D.pl.filter(noP), apr = p => (p.st || "").startsWith("Aprovado"), isLei = p => p.sg === "PL" || p.sg === "PLC";
+  const pl = D.pl.filter(noP), apr = p => grpPL(p.st) === 0, isLei = p => p.sg === "PL" || p.sg === "PLC";
   const tipos = TIPOS.map(([sg, nome]) => [nome, pl.filter(p => p.sg === sg).length]).filter(t => t[1]).map(t => t.join(" ")).join(" · ");
   const outros = pl.filter(p => !TIPOS.some(t => t[0] === p.sg)).length;
   const det = (arr, f) => RS.per === "todos" ? porAno(arr, f) : "";
@@ -1001,7 +1007,7 @@ var render = function(){
   // ---- página 3
   const plY=D.pl.filter(p=>p.a===y), laiY=D.lai.filter(l=>l.a===y), ofY=D.of.filter(o=>o.a===y&&OFOK(o)), ofP=D.of.filter(o=>o.a===py&&OFOK(o));
   document.getElementById("r1").textContent=fmt(plY.length);
-  { const isPL=p=>p.sg==="PL"||p.sg==="PLC", apr=p=>p.st.startsWith("Aprovado");
+  { const isPL=p=>p.sg==="PL"||p.sg==="PLC", apr=p=>grpPL(p.st)===0;
     const plA=D.pl.filter(p=>isPL(p)&&apr(p)), pdlA=D.pl.filter(p=>p.sg==="PDL"&&apr(p));
     const anos=[...new Set(D.pl.map(p=>p.a))].sort();
     document.getElementById("r2").textContent=fmt(plA.length);
