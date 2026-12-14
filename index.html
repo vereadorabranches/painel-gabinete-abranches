@@ -333,7 +333,15 @@
   @media print{aside,.print,.tools .btn,.more{display:none!important} .app{grid-template-columns:1fr} .page{display:block!important;break-after:page}
     .page.list{display:none!important} dialog{display:none!important} body.printlist .page{display:none!important} body.printlist .page.on{display:block!important}
     .tblwrap{max-height:none;overflow:visible} .clamp{-webkit-line-clamp:unset}
-    body{background:#fff} .card{box-shadow:none;border:1px solid var(--line)}}
+    body{background:#fff} .card{box-shadow:none;border:1px solid var(--line)}
+    /* imprimir só uma lista (ex.: projetos aprovados) */
+    body.prtcard .page:not(.on), body.prtcard .top, body.prtcard .grid>.card:not(.prtalvo){display:none!important}
+    body.prtcard .prtalvo{grid-column:1/-1!important;border:0;padding:0}
+    body.prtcard .prtalvo input, body.prtcard .prtalvo select, body.prtcard .prtalvo label, body.prtcard .prtalvo .adx, body.prtcard .prtalvo .vtc, body.prtcard .prtalvo .sub{display:none!important}
+    body.prtcard .prtcab{display:block!important;font-size:11px;color:#333;margin:0 0 8px} body.prtcard .prtalvo h3{font-size:16px}
+    body.prtcard #p3tabs, body.prtcard .prtalvo td .sm:has(a.lkn){display:none!important}
+    body.prtcard .prtalvo table{font-size:10.5px} body.prtcard .prtalvo tr{break-inside:avoid} body.prtcard .prtalvo a{color:#000;text-decoration:none}}
+  .prtcab{display:none}
 </style>
 <script>/* SheetJS 0.18.5 (Apache-2.0) */
 /*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
@@ -607,7 +615,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         <div class="sub" id="aprovAd" style="margin-top:4px;color:var(--navy)"></div></div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input type="search" id="plQ" placeholder="Buscar número, processo, assunto, lei…" style="padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px;min-width:250px">
         <select id="plS" style="padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px;background:#fff"><option value="apr">Só aprovados</option><option value="all">Todas as situações</option><option value="tram">Em tramitação</option><option value="vot">Para votação</option><option value="rej">Rejeitados nas Comissões</option><option value="arq">Retirados / arquivados</option></select>
-        <label class="sub" style="display:flex;gap:6px;align-items:center;cursor:pointer;margin:0"><input type="checkbox" id="aprovAll" checked> todos os anos</label></div></div>
+        <label class="sub" style="display:flex;gap:6px;align-items:center;cursor:pointer;margin:0"><input type="checkbox" id="aprovAll" checked> todos os anos</label>
+        <select class="print" id="aprovPrint" title="escolha a lista que deseja imprimir" style="padding:8px 10px;border-radius:10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer">
+          <option value="">🖨 Imprimir…</option><option value="apr">Só aprovados</option><option value="all">Todas as situações</option><option value="tram">Em tramitação</option><option value="vot">Para votação</option><option value="rej">Rejeitados nas Comissões</option><option value="arq">Retirados / arquivados</option></select></div></div>
+        <div class="prtcab" id="aprovPrtCab"></div>
         <div class="vtc" id="plVt"><select id="plPer" aria-label="Data da votação"></select><span class="sub" id="plVtInfo"></span></div>
         <table class="ap"><thead><tr><th>Propositura</th><th>Processo</th><th>Apresentação</th><th>Ementa</th><th>Situação / norma gerada</th><th title="Número informado pelo gabinete na planilha">Adiamentos</th></tr></thead><tbody id="aprovB"></tbody></table>
         <div class="hst" id="plHist" hidden></div></div>
@@ -1707,6 +1718,29 @@ function doPrint(){
   window.print();
 }
 document.getElementById("aprovAll").onchange=()=>render();
+/* imprime só a lista de projetos, com o filtro escolhido (ex.: "Só aprovados") */
+function imprimirLista(idCard, aoTerminar){
+  const card = document.getElementById(idCard), cab = card.querySelector(".prtcab"), sl = document.getElementById("plS");
+  const filtro = [sl.options[sl.selectedIndex].text, document.getElementById("aprovAll").checked ? "todos os anos" : "ano " + document.getElementById("pillY").textContent.replace(/\D/g, ""), document.getElementById("plQ").value ? "busca: " + document.getElementById("plQ").value : ""].filter(Boolean).join(" · ");
+  if (cab) cab.textContent = "Gabinete do Vereador Carlos Abranches · " + filtro + " · impresso em " + new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+  document.body.classList.add("prtcard"); card.classList.add("prtalvo");
+  /* desfaz só quando a impressão realmente terminou (alguns celulares não pausam a página durante a impressão) */
+  let feito = false; const mq = window.matchMedia ? matchMedia("print") : null, t0 = Date.now();
+  const fim = () => { if (feito) return; feito = true; document.body.classList.remove("prtcard"); card.classList.remove("prtalvo");
+    window.removeEventListener("afterprint", fim); ["pointerdown", "keydown"].forEach(ev => window.removeEventListener(ev, toque, true)); if (mq && mq.removeEventListener) mq.removeEventListener("change", mudou);
+    if (aoTerminar) aoTerminar(); };
+  const mudou = e => { if (!e.matches) fim(); }, toque = () => { if (Date.now() - t0 > 800) fim(); };
+  window.addEventListener("afterprint", fim); if (mq && mq.addEventListener) mq.addEventListener("change", mudou);
+  ["pointerdown", "keydown"].forEach(ev => window.addEventListener(ev, toque, true));
+  window.print();
+}
+/* menu "Imprimir…": imprime a opção escolhida (mesmos filtros de ano e busca) e depois volta ao filtro da tela */
+document.getElementById("aprovPrint").onchange=e=>{
+  const v = e.target.value; e.target.value = ""; if (!v) return;
+  const sl = document.getElementById("plS"), antes = sl.value;
+  sl.value = v; render();
+  imprimirLista("aprov", () => { if (sl.value !== antes) { sl.value = antes; render(); } });   // depois de imprimir, a tela volta ao filtro anterior
+};
 ["indQ","indTm","indBr","indAll"].forEach(id=>document.getElementById(id)[id==="indQ"?"oninput":"onchange"]=()=>{ IND.lim=100; render(); });
 document.getElementById("indMore").onclick=()=>{ IND.lim+=100; render(); };
 cIndT.options.onClick=(e,el)=>{ if(!el.length) return; const v=cIndT.data.labels[el[0].index], sl=document.getElementById("indTm"); sl.value=sl.value===v?"":v; IND.lim=100; render(); document.getElementById("indL").scrollIntoView({behavior:"smooth"}); };
